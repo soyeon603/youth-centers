@@ -1,14 +1,25 @@
 import { CenterImage } from './CenterImage';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useFavorites } from '../store/favorites';
 import { FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterCard({ center, distance, onPress, withImage }: { center: Center; distance?: number; onPress: () => void; withImage?: boolean }) {
+  const saved = useFavorites((st) => st.ids.includes(center.id));
+  const toggle = useFavorites((st) => st.toggle);
   return (
     <Pressable onPress={onPress} style={s.card}>
       {withImage && <View style={{ marginBottom: 10 }}><CenterImage center={center} height={130} interactive={false} /></View>}
       <View style={s.top}>
         <View style={[s.dot, { backgroundColor: TYPE_COLORS[center.type] }]} />
         <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
+        <Pressable
+          onPress={() => toggle(center.id)}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={saved ? '저장 해제' : '저장'}
+        >
+          <Text style={[s.heart, saved && s.heartOn]}>{saved ? '♥' : '♡'}</Text>
+        </Pressable>
         {distance !== undefined && <Text style={s.dist}>{distance < 1 ? `${Math.round(distance * 1000)}m` : `${distance.toFixed(1)}km`}</Text>}
       </View>
       <Text style={s.name}>
@@ -29,6 +40,8 @@ const s = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   type: { fontSize: 12, color: '#666', flex: 1 },
+  heart: { fontSize: 20, color: '#999', marginRight: 6 },
+  heartOn: { color: '#e5484d' },
   dist: { fontSize: 12, color: '#2f80ed', fontWeight: '600' },
   name: { fontSize: 16, fontWeight: '700' },
   badge: { fontSize: 12, fontWeight: '700', color: '#2f80ed' },

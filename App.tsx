@@ -8,6 +8,8 @@ import { ListScreen } from './src/components/ListScreen';
 import { MapScreen } from './src/components/MapScreen';
 import { useCenters } from './src/data/useCenters';
 import { distanceKm, filterCenters } from './src/lib/filterCenters';
+import { sharedCenterIdFromUrl } from './src/lib/shareCenter';
+import { useFavorites } from './src/store/favorites';
 import { useFilters } from './src/store/filters';
 import type { Center } from './src/types';
 
@@ -17,6 +19,8 @@ export default function App() {
   const [tab, setTab] = useState<'map' | 'list'>('map');
   const [selected, setSelected] = useState<Center | null>(null);
   const [detail, setDetail] = useState<Center | null>(null);
+  const [favOnly, setFavOnly] = useState(false);
+  const favIds = useFavorites((st) => st.ids);
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
 
   const [locState, setLocState] = useState<'idle' | 'locating' | 'denied' | 'ok'>('idle');
@@ -39,10 +43,23 @@ export default function App() {
     locate();
   }, [locate]);
 
-  const filtered = useMemo(
+  const matched = useMemo(
     () => filterCenters(allCenters, { age, features, types, sido, sigungu, nearKm }, me),
     [allCenters, age, features, types, sido, sigungu, nearKm, me],
   );
+  // '♥ 저장한 곳'만 보기 (다른 필터와 함께 적용)
+  const filtered = useMemo(() => (favOnly ? matched.filter((c) => favIds.includes(c.id)) : matched), [matched, favOnly, favIds]);
+
+  // 공유 링크(?c=센터id)로 들어오면 그 센터 상세를 바로 열기
+  const sharedId = useMemo(sharedCenterIdFromUrl, []);
+  useEffect(() => {
+    if (!sharedId) return;
+    const c = allCenters.find((x) => x.id === sharedId);
+    if (c) setDetail(c);
+  }, [sharedId, allCenters]);
+
+  // 데이터에 있는 가장 높은 이용 연령 (이보다 높은 나이를 고르면 안내)
+  const maxAgeInData = useMemo(() => allCenters.reduce((m, c) => Math.max(m, c.ageMax), 0), [allCenters]);
 
   const distances = useMemo(() => {
     const d: Record<string, number> = {};
@@ -66,6 +83,10 @@ export default function App() {
       <StatusBar style="dark" />
       <View style={s.header}>
         <Text style={s.title}>청소년·청년 센터</Text>
+        <View style={s.headerRight}>
+          <Pressable onPress={() => setFavOnly((v) => !v)} style={[s.favBtn, favOnly && s.favBtnOn]} accessibilityRole="button">
+            <Text style={[s.favText, favOnly && s.favTextOn]}>{favOnly ? '♥' : '♡'} {favIds.length}</Text>
+          </Pressable>
         <View style={s.tabs}>
           {(['map', 'list'] as const).map((t) => (
             <Pressable key={t} onPress={() => setTab(t)} style={[s.tab, tab === t && s.tabOn]}>
@@ -73,9 +94,18 @@ export default function App() {
             </Pressable>
           ))}
         </View>
+        </View>
       </View>
       {usingSampleData && <Text style={s.banner}>샘플 데이터입니다 (실데이터는 data:build 후 표시)</Text>}
       <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} />
+      {age !== null && maxAgeInData > 0 && age > maxAgeInData && matched.length === 0 && (
+        <Text style={s.hint}>
+          만 {age}세가 이용할 수 있는 센터가 아직 없어요. 지금은 청소년시설·꿈드림센터(만 {maxAgeInData}세까지) 중심이고, 청년센터는 데이터를 추가하는 중이에요.
+        </Text>
+      )}
+      {favOnly && filtered.length === 0 && (
+        <Text style={s.hint}>저장한 센터가 없어요. 센터 카드의 ♡를 눌러 저장해 보세요.</Text>
+      )}
       <View style={{ flex: 1 }}>
         {tab === 'map' ? (
           <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} me={me} />
@@ -91,6 +121,12 @@ const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff' },
   header: { paddingTop: 54, paddingHorizontal: 14, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontSize: 19, fontWeight: '800' },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  favBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f1f3f5' },
+  favBtnOn: { backgroundColor: '#fff1f1' },
+  favText: { fontSize: 13, color: '#555', fontWeight: '600' },
+  favTextOn: { color: '#e5484d' },
+  hint: { backgroundColor: '#eef5ff', color: '#2a5db0', fontSize: 12, paddingHorizontal: 14, paddingVertical: 8, lineHeight: 17 },
   tabs: { flexDirection: 'row', backgroundColor: '#f1f3f5', borderRadius: 16 },
   tab: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 16 },
   tabOn: { backgroundColor: '#2f80ed' },

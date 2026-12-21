@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { shareCenter } from '../lib/shareCenter';
+import { useFavorites } from '../store/favorites';
 import { naverAppRouteUrl, naverWebRouteUrl } from '../lib/naverLinks';
 import { CenterImage } from './CenterImage';
 import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
@@ -7,6 +9,16 @@ import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
 export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
   // 거리뷰는 16:9 비율로 (넓은 화면에서 가로로 길쭉한 띠처럼 보이지 않게 최대 640px)
   const [imgW, setImgW] = useState(0);
+  const saved = useFavorites((st) => st.ids.includes(center.id));
+  const toggleSaved = useFavorites((st) => st.toggle);
+  const [toast, setToast] = useState('');
+  const share = async () => {
+    const msg = await shareCenter(center);
+    if (msg) {
+      setToast(msg);
+      setTimeout(() => setToast(''), 2000);
+    }
+  };
   const route = () => {
     const web = naverWebRouteUrl(center);
     // 웹: nmap:// 은 브라우저가 열 수 없어 "잘못된 주소"가 됨 → 네이버 지도 웹 길찾기로 바로 이동
@@ -51,6 +63,15 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
           </Pressable>
         )}
         <Pressable style={s.btn} onPress={route}><Text style={s.btnText}>네이버 지도로 길찾기</Text></Pressable>
+        <View style={s.actions}>
+          <Pressable style={[s.action, saved && s.actionOn]} onPress={() => toggleSaved(center.id)} accessibilityRole="button">
+            <Text style={[s.actionText, saved && s.actionTextOn]}>{saved ? '♥ 저장됨' : '♡ 저장'}</Text>
+          </Pressable>
+          <Pressable style={s.action} onPress={share} accessibilityRole="button">
+            <Text style={s.actionText}>공유하기</Text>
+          </Pressable>
+        </View>
+        {toast ? <Text style={s.toast}>{toast}</Text> : null}
       </ScrollView>
     </View>
   );
@@ -69,6 +90,12 @@ const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff' },
   back: { padding: 14, paddingTop: 54 },
   backText: { fontSize: 16, color: '#2f80ed' },
+  actions: { flexDirection: 'row', gap: 8 },
+  action: { flex: 1, borderWidth: 1, borderColor: '#d5d9df', paddingVertical: 12, borderRadius: 10, alignItems: 'center' },
+  actionOn: { borderColor: '#e5484d', backgroundColor: '#fff1f1' },
+  actionText: { fontSize: 14, color: '#333', fontWeight: '600' },
+  actionTextOn: { color: '#e5484d' },
+  toast: { textAlign: 'center', color: '#2f80ed', fontSize: 13 },
   imgWrap: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 18, gap: 12 },
   type: { fontSize: 13, color: '#666' },
