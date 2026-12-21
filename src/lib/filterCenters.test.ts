@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Center } from '../types';
-import { EMPTY_FILTERS, distanceKm, filterCenters, listSigungu, listSido } from './filterCenters';
+import { EMPTY_FILTERS, distanceKm, filterCenters, listSigungu, listSido, listTypes } from './filterCenters';
 
 const base = {
   address: '',
@@ -43,8 +43,19 @@ describe('filterCenters', () => {
     expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, sido: '서울특별시', sigungu: '강남구' }))).toEqual(['b']);
   });
 
+  it('분류는 선택한 것 중 하나라도 해당(OR)', () => {
+    expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, types: ['youth_hub'] }))).toEqual(['b', 'c']);
+    expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, types: ['youth_center', 'youth_hub'] }))).toEqual(['a', 'b', 'c']);
+    expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, types: ['dream_center'] }))).toEqual([]);
+  });
+
+  it('나이+기능+지역+분류 조합', () => {
+    const f = { age: 20, features: ['wifi' as const], types: ['youth_hub' as const], sido: '서울특별시', sigungu: null };
+    expect(ids(filterCenters(centers, f))).toEqual(['b']);
+  });
+
   it('나이+기능+지역 조합', () => {
-    const f = { age: 20, features: ['wifi' as const], sido: '서울특별시', sigungu: null };
+    const f = { age: 20, features: ['wifi' as const], types: [], sido: '서울특별시', sigungu: null };
     expect(ids(filterCenters(centers, f))).toEqual(['a', 'b']);
   });
 });
@@ -54,6 +65,13 @@ describe('helpers', () => {
     expect(listSido(centers)).toEqual(['부산광역시', '서울특별시']);
     expect(listSigungu(centers, '서울특별시')).toEqual(['강남구', '마포구']);
     expect(listSigungu(centers, null)).toEqual([]);
+  });
+
+  it('분류 목록(많은 순, 개수 포함)', () => {
+    expect(listTypes(centers)).toEqual([
+      { type: 'youth_hub', count: 2 },
+      { type: 'youth_center', count: 1 },
+    ]);
   });
 
   it('거리 계산', () => {

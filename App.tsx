@@ -12,7 +12,7 @@ import { useFilters } from './src/store/filters';
 import type { Center } from './src/types';
 
 export default function App() {
-  const { age, features, sido, sigungu } = useFilters();
+  const { age, features, types, sido, sigungu } = useFilters();
   const { centers: allCenters, isSample: usingSampleData } = useCenters();
   const [tab, setTab] = useState<'map' | 'list'>('map');
   const [selected, setSelected] = useState<Center | null>(null);
@@ -29,8 +29,8 @@ export default function App() {
   }, []);
 
   const filtered = useMemo(
-    () => filterCenters(allCenters, { age, features, sido, sigungu }),
-    [allCenters, age, features, sido, sigungu],
+    () => filterCenters(allCenters, { age, features, types, sido, sigungu }),
+    [allCenters, age, features, types, sido, sigungu],
   );
 
   const distances = useMemo(() => {

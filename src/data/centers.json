@@ -13,7 +13,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -33,7 +36,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -52,7 +58,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -71,7 +80,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -90,7 +102,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -109,7 +124,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -127,7 +145,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -143,7 +164,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -159,7 +183,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -175,7 +202,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -191,7 +221,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -207,7 +240,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -223,7 +259,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -240,7 +279,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -258,7 +300,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -274,7 +319,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -290,7 +338,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -307,7 +358,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
-   "cafe"
+   "wifi",
+   "charging",
+   "cafe",
+   "free_space"
   ],
   "source": "public"
  },
@@ -325,7 +379,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
-   "cafe"
+   "wifi",
+   "charging",
+   "cafe",
+   "free_space"
   ],
   "source": "public"
  },
@@ -342,7 +399,12 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space",
+   "study"
+  ],
   "source": "public"
  },
  {
@@ -358,7 +420,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -374,7 +440,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -390,7 +459,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -406,7 +478,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -423,7 +498,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -442,7 +520,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -458,7 +539,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -474,7 +558,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -490,7 +577,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -507,6 +597,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -526,6 +619,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
+   "study",
    "meeting_room"
   ],
   "source": "public"
@@ -543,7 +640,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -559,7 +659,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -576,7 +679,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -595,6 +701,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "counseling"
   ],
   "source": "public"
@@ -612,7 +720,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -629,7 +741,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -647,7 +762,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -663,7 +781,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -679,7 +800,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -696,6 +820,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "counseling"
   ],
   "source": "public"
@@ -713,7 +840,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -729,7 +859,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -745,7 +878,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -761,7 +897,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -777,7 +917,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -793,7 +937,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -809,7 +957,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -825,7 +977,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -842,6 +997,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -859,7 +1016,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -875,7 +1035,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -891,7 +1054,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -907,7 +1073,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -923,7 +1092,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -939,7 +1111,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -955,7 +1130,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -972,7 +1151,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -990,7 +1172,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1007,7 +1192,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1025,7 +1213,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1043,8 +1234,12 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
-   "study"
+   "free_space",
+   "study",
+   "counseling"
   ],
   "source": "public"
  },
@@ -1062,7 +1257,11 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
-   "study"
+   "wifi",
+   "charging",
+   "free_space",
+   "study",
+   "meeting_room"
   ],
   "source": "public"
  },
@@ -1079,7 +1278,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1096,6 +1298,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
    "study"
   ],
@@ -1114,7 +1318,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1131,6 +1338,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1149,6 +1358,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1167,6 +1378,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1184,7 +1397,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -1200,7 +1417,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "meeting_room"
+  ],
   "source": "public"
  },
  {
@@ -1216,7 +1437,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1233,7 +1457,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1251,7 +1478,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1267,7 +1497,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1284,7 +1517,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -1303,7 +1539,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -1319,7 +1559,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1335,7 +1578,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1351,7 +1597,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1367,7 +1616,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1383,7 +1635,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1400,6 +1655,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe"
   ],
   "source": "public"
@@ -1417,7 +1674,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1434,7 +1694,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -1453,7 +1716,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1469,7 +1735,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1486,6 +1755,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1503,7 +1774,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1520,6 +1794,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "meeting_room"
   ],
   "source": "public"
@@ -1538,6 +1815,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
    "meeting_room"
   ],
@@ -1556,7 +1835,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1571,7 +1853,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1587,6 +1872,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "counseling"
   ],
   "source": "public"
@@ -1605,6 +1892,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1622,7 +1911,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1638,7 +1930,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1654,7 +1949,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1670,7 +1968,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1686,7 +1987,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1703,6 +2007,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -1720,7 +2026,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -1737,6 +2047,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "counseling"
   ],
   "source": "public"
@@ -1754,7 +2066,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1770,7 +2085,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1787,7 +2105,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1806,7 +2127,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1825,7 +2149,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1843,7 +2170,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1859,7 +2189,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1875,7 +2208,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1891,7 +2227,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1908,7 +2247,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
-   "cafe"
+   "wifi",
+   "charging",
+   "cafe",
+   "free_space"
   ],
   "source": "public"
  },
@@ -1926,7 +2268,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
-   "cafe"
+   "wifi",
+   "charging",
+   "cafe",
+   "study"
   ],
   "source": "public"
  },
@@ -1944,7 +2289,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -1962,7 +2310,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1978,7 +2329,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -1994,7 +2348,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -2010,7 +2368,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2026,7 +2387,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2042,7 +2406,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2057,7 +2424,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2073,7 +2443,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2089,7 +2462,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2106,7 +2482,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "counseling"
   ],
@@ -2125,7 +2504,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2141,7 +2523,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2157,7 +2542,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2172,7 +2560,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2187,7 +2578,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2203,7 +2597,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2218,7 +2615,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2233,7 +2633,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2248,7 +2651,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2264,7 +2670,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2280,7 +2689,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2296,7 +2708,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2312,7 +2727,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2328,7 +2746,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2344,7 +2765,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2360,7 +2784,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2376,7 +2803,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2392,7 +2822,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2408,7 +2841,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2424,7 +2860,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2440,7 +2879,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2456,7 +2898,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2472,7 +2917,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2488,7 +2936,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2504,7 +2955,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2520,7 +2974,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2536,7 +2993,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2553,6 +3013,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -2570,7 +3033,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -2587,6 +3054,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "meeting_room"
   ],
   "source": "public"
@@ -2605,6 +3075,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
    "study"
   ],
@@ -2623,7 +3095,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2639,7 +3114,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2655,7 +3133,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2671,7 +3152,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2687,7 +3171,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2703,7 +3190,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2719,7 +3209,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2735,7 +3228,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2751,7 +3247,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2767,7 +3266,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2783,7 +3285,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2799,7 +3304,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2815,7 +3323,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2831,7 +3342,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2847,7 +3361,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2863,7 +3380,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2879,7 +3399,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2895,7 +3418,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2911,7 +3437,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2927,7 +3456,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2943,7 +3475,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2960,6 +3495,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe"
   ],
   "source": "public"
@@ -2977,7 +3514,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -2993,7 +3533,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3010,6 +3553,9 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3027,7 +3573,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3043,7 +3592,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3059,7 +3611,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3075,7 +3630,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3092,7 +3650,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3110,7 +3671,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3126,7 +3690,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3142,7 +3709,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3158,7 +3728,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3174,7 +3747,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3191,7 +3767,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3210,7 +3789,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3229,7 +3811,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3248,7 +3833,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3267,7 +3855,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -3287,7 +3878,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -3307,7 +3901,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study"
   ],
   "source": "public"
@@ -3326,7 +3923,10 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe",
+   "free_space",
    "study",
    "meeting_room"
   ],
@@ -3345,7 +3945,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "free_space"
+  ],
   "source": "public"
  },
  {
@@ -3361,7 +3965,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3377,7 +3984,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3393,7 +4003,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3409,7 +4022,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3425,7 +4041,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3442,6 +4061,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "counseling"
   ],
   "source": "public"
@@ -3459,7 +4080,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3475,7 +4099,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3491,7 +4118,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3507,7 +4137,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3524,6 +4157,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "meeting_room"
   ],
   "source": "public"
@@ -3541,7 +4176,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3557,7 +4195,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3573,7 +4214,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3590,6 +4234,8 @@
   "ageMax": 24,
   "ageIsDefault": true,
   "features": [
+   "wifi",
+   "charging",
    "cafe"
   ],
   "source": "public"
@@ -3607,7 +4253,10 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging"
+  ],
   "source": "public"
  },
  {
@@ -3624,7 +4273,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3641,7 +4294,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3658,7 +4315,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3675,7 +4336,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3692,7 +4357,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3709,7 +4378,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3726,7 +4399,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3743,7 +4420,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3760,7 +4441,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3777,7 +4462,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3794,7 +4483,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3811,7 +4504,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3828,7 +4525,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3845,7 +4546,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3862,7 +4567,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3879,7 +4588,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3896,7 +4609,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3913,7 +4630,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3930,7 +4651,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3947,7 +4672,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3964,7 +4693,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3981,7 +4714,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -3998,7 +4735,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4015,7 +4756,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4032,7 +4777,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4049,7 +4798,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4066,7 +4819,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4083,7 +4840,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4100,7 +4861,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4117,7 +4882,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4134,7 +4903,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4151,7 +4924,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4168,7 +4945,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4185,7 +4966,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4202,7 +4987,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4219,7 +5008,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4236,7 +5029,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4253,7 +5050,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4270,7 +5071,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4287,7 +5092,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4304,7 +5113,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4321,7 +5134,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4337,7 +5154,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4354,7 +5175,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4371,7 +5196,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4388,7 +5217,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4405,7 +5238,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4422,7 +5259,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4439,7 +5280,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4456,7 +5301,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4473,7 +5322,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4490,7 +5343,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4507,7 +5364,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4524,7 +5385,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4541,7 +5406,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4558,7 +5427,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4575,7 +5448,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4592,7 +5469,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4609,7 +5490,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4626,7 +5511,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4643,7 +5532,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4660,7 +5553,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4677,7 +5574,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4694,7 +5595,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4711,7 +5616,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4728,7 +5637,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4745,7 +5658,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4762,7 +5679,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4779,7 +5700,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4796,7 +5721,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4813,7 +5742,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4830,7 +5763,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4847,7 +5784,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4864,7 +5805,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4881,7 +5826,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4898,7 +5847,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4914,7 +5867,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4930,7 +5887,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4947,7 +5908,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4964,7 +5929,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4981,7 +5950,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -4998,7 +5971,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5015,7 +5992,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5032,7 +6013,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5049,7 +6034,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5066,7 +6055,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5082,7 +6075,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5099,7 +6096,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5116,7 +6117,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5133,7 +6138,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5150,7 +6159,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5167,7 +6180,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5183,7 +6200,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5200,7 +6221,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5217,7 +6242,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5234,7 +6263,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5251,7 +6284,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5268,7 +6305,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5285,7 +6326,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5302,7 +6347,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5319,7 +6368,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5335,7 +6388,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5352,7 +6409,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5369,7 +6430,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5386,7 +6451,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5403,7 +6472,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5420,7 +6493,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5437,7 +6514,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5454,7 +6535,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5470,7 +6555,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5487,7 +6576,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5504,7 +6597,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5521,7 +6618,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5538,7 +6639,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5555,7 +6660,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5572,7 +6681,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5589,7 +6702,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5606,7 +6723,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5623,7 +6744,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5640,7 +6765,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5656,7 +6785,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5673,7 +6806,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5690,7 +6827,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5707,7 +6848,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5724,7 +6869,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5741,7 +6890,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5758,7 +6911,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5775,7 +6932,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5792,7 +6953,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5809,7 +6974,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5826,7 +6995,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5843,7 +7016,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5860,7 +7037,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5877,7 +7058,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5894,7 +7079,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5911,7 +7100,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5928,7 +7121,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5945,7 +7142,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5962,7 +7163,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5979,7 +7184,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -5996,7 +7205,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6012,7 +7225,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6029,7 +7246,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6046,7 +7267,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6063,7 +7288,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6079,7 +7308,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6096,7 +7329,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6113,7 +7350,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6130,7 +7371,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6146,7 +7391,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6163,7 +7412,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6180,7 +7433,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6197,7 +7454,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6214,7 +7475,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6230,7 +7495,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6247,7 +7516,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6264,7 +7537,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6281,7 +7558,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6297,7 +7578,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6314,7 +7599,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6331,7 +7620,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6348,7 +7641,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6364,7 +7661,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6381,7 +7682,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6398,7 +7703,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6415,7 +7724,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6432,7 +7745,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6449,7 +7766,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6466,7 +7787,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6483,7 +7808,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6500,7 +7829,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6517,7 +7850,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6534,7 +7871,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6551,7 +7892,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6568,7 +7913,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6585,7 +7934,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6602,7 +7955,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6619,7 +7976,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6636,7 +7997,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6653,7 +8018,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6670,7 +8039,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6687,7 +8060,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6704,7 +8081,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6721,7 +8102,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6738,7 +8123,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6755,7 +8144,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6771,7 +8164,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6788,7 +8185,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6805,7 +8206,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6822,7 +8227,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6839,7 +8248,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6856,7 +8269,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6872,7 +8289,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  },
  {
@@ -6889,7 +8310,11 @@
   "ageMin": 9,
   "ageMax": 24,
   "ageIsDefault": true,
-  "features": [],
+  "features": [
+   "wifi",
+   "charging",
+   "counseling"
+  ],
   "source": "public"
  }
 ]

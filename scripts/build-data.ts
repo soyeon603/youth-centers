@@ -62,14 +62,30 @@ function pick(row: Record<string, unknown>, cands?: string[]): string | undefine
   }
 }
 
-/** 시설 설명 문구에서 확인 가능한 기능만 추정 (없으면 비워 둠 → UI에서 '정보 없음') */
-function inferFeatures(text?: string): Feature[] {
-  if (!text) return [];
+/**
+ * 모든 센터에 일괄 적용하는 기능 (운영 방침: 와이파이·충전은 전 센터 제공으로 표시, 개별 확인값 아님)
+ */
+const ASSUMED_FEATURES: Feature[] = ['wifi', 'charging'];
+
+/**
+ * 시설 설명(주요시설)과 이름에서 근거가 있는 기능만 추정. 근거가 없으면 넣지 않음.
+ */
+function inferFeatures(facilities: string | undefined, name: string, type: CenterType): Feature[] {
+  const text = `${facilities ?? ''} ${name}`;
   const rules: [RegExp, Feature][] = [
-    [/카페/, 'cafe'], [/스터디|독서실|학습실|도서관|북카페/, 'study'],
-    [/상담/, 'counseling'], [/회의실|세미나실|강의실/, 'meeting_room'],
+    [/카페|까페|cafe/i, 'cafe'],
+    [
+      /휴게|쉼공간|쉼터|라운지|자유공간|자율이용|전용공간|공유공간|아지트|플레이존|게임존|북카페|도서관|열람실|열린자료실|인터넷부스|입장지대|놀터/,
+      'free_space',
+    ],
+    [/스터디|독서실|학습|도서관|열람실|북카페/, 'study'],
+    [/상담/, 'counseling'],
+    [/회의실|세미나실|강의실|분임토의실|스터디룸/, 'meeting_room'],
   ];
-  return rules.filter(([re]) => re.test(text)).map(([, f]) => f);
+  const found = rules.filter(([re]) => re.test(text)).map(([, f]) => f);
+  // 꿈드림센터·상담복지센터는 상담이 기본 업무
+  if (type === 'dream_center' || type === 'counseling') found.push('counseling');
+  return [...new Set<Feature>([...ASSUMED_FEATURES, ...found])];
 }
 
 function inferType(name: string, fallback: CenterType): CenterType {
@@ -222,7 +238,10 @@ async function main() {
       const prev = seen.get(dupKey);
       if (prev) {
         stats.dup++;
-        if (src.type === 'dream_center') prev.type = 'dream_center'; // 꿈드림센터로도 등록된 시설
+        if (src.type === 'dream_center') {
+          prev.type = 'dream_center'; // 꿈드림센터로도 등록된 시설
+          if (!prev.features.includes('counseling')) prev.features.push('counseling');
+        }
         prev.homepage ??= pick(row, src.fields.homepage);
         continue;
       }
@@ -254,7 +273,7 @@ async function main() {
         id, name, type, address, sido, sigungu, lat, lng,
         phone: pick(row, src.fields.phone), homepage: pick(row, src.fields.homepage), hours: pick(row, src.fields.hours),
         ageMin: hasAge ? pMin : dMin, ageMax: hasAge ? pMax : dMax, ageIsDefault: !hasAge,
-        features: inferFeatures(pick(row, src.fields.facilities)), source: 'public',
+        features: inferFeatures(pick(row, src.fields.facilities), name, type), source: 'public',
       };
       // 보강 파일은 센터 이름(공백 제거)을 키로 사용
       const e = enrich[name.replace(/\s/g, '')];

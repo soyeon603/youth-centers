@@ -1,10 +1,12 @@
-import type { Center, Feature } from '../types';
+import type { Center, CenterType, Feature } from '../types';
 
 export type Filters = {
   /** 만 나이. null이면 나이 필터 없음 */
   age: number | null;
   /** 선택한 기능 (모두 가진 센터만, AND) */
   features: Feature[];
+  /** 선택한 분류(유형) 중 하나에 해당하는 센터만 (OR). 비어 있으면 전체 */
+  types: CenterType[];
   sido: string | null;
   sigungu: string | null;
 };
@@ -12,6 +14,7 @@ export type Filters = {
 export const EMPTY_FILTERS: Filters = {
   age: null,
   features: [],
+  types: [],
   sido: null,
   sigungu: null,
 };
@@ -20,6 +23,7 @@ export function filterCenters(centers: Center[], f: Filters): Center[] {
   return centers.filter((c) => {
     if (f.age !== null && (f.age < c.ageMin || f.age > c.ageMax)) return false;
     if (f.features.length > 0 && !f.features.every((x) => c.features.includes(x))) return false;
+    if (f.types.length > 0 && !f.types.includes(c.type)) return false;
     if (f.sido && c.sido !== f.sido) return false;
     if (f.sigungu && c.sigungu !== f.sigungu) return false;
     return true;
@@ -47,4 +51,11 @@ export function listSigungu(centers: Center[], sido: string | null): string[] {
   return [...new Set(centers.filter((c) => c.sido === sido).map((c) => c.sigungu))].sort((a, b) =>
     a.localeCompare(b, 'ko'),
   );
+}
+
+/** 데이터에 실제로 있는 분류만, 개수와 함께 (많은 순) */
+export function listTypes(centers: Center[]): { type: CenterType; count: number }[] {
+  const m = new Map<CenterType, number>();
+  centers.forEach((c) => m.set(c.type, (m.get(c.type) ?? 0) + 1));
+  return [...m.entries()].map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count);
 }

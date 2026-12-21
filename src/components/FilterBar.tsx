@@ -1,29 +1,31 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { listSido, listSigungu } from '../lib/filterCenters';
+import { listSido, listSigungu, listTypes } from '../lib/filterCenters';
 import { useFilters } from '../store/filters';
-import { AGE_PRESETS, FEATURE_LABELS, type Center, type Feature } from '../types';
+import { AGE_PRESETS, FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center, type Feature } from '../types';
 
 const FEATURES = Object.keys(FEATURE_LABELS) as Feature[];
 
-function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+function Chip({ label, active, onPress, dot }: { label: string; active: boolean; onPress: () => void; dot?: string }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
-      style={[s.chip, active && s.chipOn]}
+      style={[s.chip, active && s.chipOn, dot ? s.chipWithDot : null]}
     >
+      {dot && <View style={[s.dot, { backgroundColor: dot }, active && s.dotOn]} />}
       <Text style={[s.chipText, active && s.chipTextOn]}>{label}</Text>
     </Pressable>
   );
 }
 
 export function FilterBar({ centers, count }: { centers: Center[]; count: number }) {
-  const { age, features, sido, sigungu, setAge, toggleFeature, setRegion, reset } = useFilters();
+  const { age, features, types, sido, sigungu, setAge, toggleFeature, toggleType, clearTypes, setRegion, reset } = useFilters();
+  const typeOptions = listTypes(centers);
   const [regionOpen, setRegionOpen] = useState(false);
   const regionLabel = sido ? (sigungu ? `${sido} ${sigungu}` : sido) : '전체 지역';
-  const hasFilter = age !== null || features.length > 0 || !!sido;
+  const hasFilter = age !== null || features.length > 0 || types.length > 0 || !!sido;
 
   return (
     <View style={s.wrap}>
@@ -45,6 +47,18 @@ export function FilterBar({ centers, count }: { centers: Center[]; count: number
         <Chip label="전체 나이" active={age === null} onPress={() => setAge(null)} />
         {AGE_PRESETS.map((p) => (
           <Chip key={p.label} label={p.label} active={age === p.age} onPress={() => setAge(p.age)} />
+        ))}
+      </ScrollView>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+        <Chip label="전체 분류" active={types.length === 0} onPress={clearTypes} />
+        {typeOptions.map(({ type, count: n }) => (
+          <Chip
+            key={type}
+            label={`${TYPE_LABELS[type]} ${n}`}
+            dot={TYPE_COLORS[type]}
+            active={types.includes(type)}
+            onPress={() => toggleType(type)}
+          />
         ))}
       </ScrollView>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
@@ -108,6 +122,9 @@ const s = StyleSheet.create({
   chipOn: { backgroundColor: '#2f80ed' },
   chipText: { fontSize: 13, color: '#333' },
   chipTextOn: { color: '#fff', fontWeight: '600' },
+  chipWithDot: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  dotOn: { borderWidth: 1, borderColor: '#fff' },
   footer: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 2 },
   count: { fontSize: 12, color: '#666' },
   reset: { fontSize: 12, color: '#eb5757' },
