@@ -102,5 +102,4 @@ export const AGE_PRESETS: { label: string; age: number }[] = [
   { label: '중학생', age: 14 },
   { label: '고등학생', age: 17 },
   { label: '대학생', age: 21 },
-  { label: '청년', age: 27 },
 ];

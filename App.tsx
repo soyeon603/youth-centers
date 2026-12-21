@@ -113,7 +113,7 @@ export default function App() {
       <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} openOnly={openOnly} onToggleOpen={() => setOpenOnly((v) => !v)} />
       {age !== null && maxAgeInData > 0 && age > maxAgeInData && matched.length === 0 && (
         <Text style={s.hint}>
-          만 {age}세가 이용할 수 있는 센터가 아직 없어요. 지금은 청소년시설·꿈드림센터(만 {maxAgeInData}세까지) 중심이고, 청년센터는 데이터를 추가하는 중이에요.
+          만 {age}세가 이용할 수 있는 센터가 없어요. 이 앱의 센터는 청소년시설·꿈드림센터 중심이라 이용 연령이 만 {maxAgeInData}세까지예요.
         </Text>
       )}
       {openOnly && (
