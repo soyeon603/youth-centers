@@ -32,11 +32,11 @@ export function StreetView({ center, height, interactive = true, onUnavailable }
 </head><body><div id="p"></div><script>
 try{
   var T=new naver.maps.LatLng(${center.lat},${center.lng});
-  var p=new naver.maps.Panorama('p',{position:T,pov:{pan:0,tilt:5,fov:90},aroundControl:${interactive},zoomControl:false});
+  var p=new naver.maps.Panorama('p',{position:T,pov:{pan:0,tilt:0,fov:100},aroundControl:${interactive},zoomControl:false});
   function brg(a,b,c,d){var r=Math.PI/180,y=Math.sin((d-b)*r)*Math.cos(c*r),x=Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r);return (Math.atan2(y,x)/r+360)%360}
   naver.maps.Event.addListener(p,'pano_status',function(s){
     if(s!=='OK'){post('fail');return}
-    var q=p.getPosition();p.setPov({pan:brg(q.lat(),q.lng(),${center.lat},${center.lng}),tilt:5,fov:90},true);post('ok');
+    var q=p.getPosition();p.setPov({pan:brg(q.lat(),q.lng(),${center.lat},${center.lng}),tilt:0,fov:100},true);post('ok');
   });
   setTimeout(function(){post('timeout')},8000);
 }catch(e){post('fail')}
@@ -76,6 +76,6 @@ try{
 
 const s = StyleSheet.create({
   box: { width: '100%', borderRadius: 14, overflow: 'hidden', backgroundColor: '#dfe3e8' },
-  badge: { position: 'absolute', left: 8, top: 8, backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6 },
+  badge: { position: 'absolute', zIndex: 10, left: 8, top: 8, backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6 },
   badgeText: { color: '#fff', fontSize: 11 },
 });

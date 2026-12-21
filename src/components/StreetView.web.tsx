@@ -33,7 +33,7 @@ export function StreetView({ center, height, interactive = true, onUnavailable }
         const target = new naver.maps.LatLng(center.lat, center.lng);
         pano = new naver.maps.Panorama(el.current, {
           position: target,
-          pov: { pan: 0, tilt: 5, fov: 90 },
+          pov: { pan: 0, tilt: 0, fov: 100 },
           aroundControl: interactive,
           zoomControl: false,
           logoControl: true,
@@ -44,7 +44,7 @@ export function StreetView({ center, height, interactive = true, onUnavailable }
           pano.__ok = true;
           // 가장 가까운 촬영 지점에서 센터 좌표 쪽을 바라보게
           const p = pano.getPosition();
-          pano.setPov({ pan: bearingDeg(p.lat(), p.lng(), center.lat, center.lng), tilt: 5, fov: 90 }, true);
+          pano.setPov({ pan: bearingDeg(p.lat(), p.lng(), center.lat, center.lng), tilt: 0, fov: 100 }, true);
           setOk(true);
         });
       })
@@ -64,13 +64,20 @@ export function StreetView({ center, height, interactive = true, onUnavailable }
     <View style={[s.box, { height }]}>
       <div
         ref={el}
-        style={{ position: 'absolute', inset: 0, pointerEvents: interactive ? 'auto' : 'none' }}
+        style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: interactive ? 'auto' : 'none' }}
       />
       {!ok && <Text style={s.loading}>거리뷰 불러오는 중…</Text>}
       {ok && (
-        <View style={s.badge} pointerEvents="none">
-          <Text style={s.badgeText}>네이버 거리뷰{interactive ? ' · 드래그해서 둘러보기' : ''}</Text>
-        </View>
+        // 네이버 파노라마가 자체 z-index 레이어를 쓰므로 DOM 요소로 맨 위에 올림
+        <div
+          style={{
+            position: 'absolute', left: 8, top: 8, zIndex: 1000, pointerEvents: 'none',
+            background: 'rgba(0,0,0,0.55)', color: '#fff', fontSize: 11, padding: '3px 7px', borderRadius: 6,
+            fontFamily: 'system-ui, sans-serif',
+          }}
+        >
+          네이버 거리뷰{interactive ? ' · 드래그해서 둘러보기' : ''}
+        </div>
       )}
     </View>
   );
@@ -79,6 +86,4 @@ export function StreetView({ center, height, interactive = true, onUnavailable }
 const s = StyleSheet.create({
   box: { width: '100%', borderRadius: 14, overflow: 'hidden', backgroundColor: '#dfe3e8', justifyContent: 'center', alignItems: 'center' },
   loading: { color: '#667', fontSize: 12 },
-  badge: { position: 'absolute', left: 8, top: 8, backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6 },
-  badgeText: { color: '#fff', fontSize: 11 },
 });

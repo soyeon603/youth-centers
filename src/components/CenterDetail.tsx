@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { naverAppRouteUrl, naverWebRouteUrl } from '../lib/naverLinks';
 import { CenterImage } from './CenterImage';
 import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
+  // 거리뷰는 16:9 비율로 (넓은 화면에서 가로로 길쭉한 띠처럼 보이지 않게 최대 640px)
+  const [imgW, setImgW] = useState(0);
   const route = () => {
     const web = naverWebRouteUrl(center);
     // 웹: nmap:// 은 브라우저가 열 수 없어 "잘못된 주소"가 됨 → 네이버 지도 웹 길찾기로 바로 이동
@@ -16,7 +19,9 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
     <View style={s.root}>
       <Pressable onPress={onBack} style={s.back}><Text style={s.backText}>‹ 뒤로</Text></Pressable>
       <ScrollView contentContainerStyle={s.body}>
-        <CenterImage center={center} height={200} />
+        <View style={s.imgWrap} onLayout={(e) => setImgW(e.nativeEvent.layout.width)}>
+          {imgW > 0 && <CenterImage center={center} height={Math.round(imgW * 9 / 16)} />}
+        </View>
         <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
         <Text style={s.name}>{center.name}</Text>
         <Row k="주소" v={center.address} />
@@ -64,6 +69,7 @@ const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff' },
   back: { padding: 14, paddingTop: 54 },
   backText: { fontSize: 16, color: '#2f80ed' },
+  imgWrap: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 18, gap: 12 },
   type: { fontSize: 13, color: '#666' },
   name: { fontSize: 22, fontWeight: '800', marginBottom: 6 },
