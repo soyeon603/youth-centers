@@ -1,6 +1,6 @@
 import * as Location from 'expo-location';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { CenterDetail } from './src/components/CenterDetail';
 import { FeedbackModal } from './src/components/FeedbackModal';
@@ -40,8 +40,8 @@ export default function App() {
   }, []);
   const [filterOpen, setFilterOpen] = useState(false); // 필터 접기/펼치기(사용 안내 투어에서도 열고 닫음)
   useEffect(() => {
-    // 공유 링크로 들어온 사람에게는 처음부터 안내를 띄우지 않음
-    if (guideReady && !guideSeen && !sharedCenterIdFromUrl()) openGuide();
+    // 처음 접속한 사람에게는 공유 링크로 들어왔더라도 안내를 먼저 띄움 (끝나면 그 센터 상세가 열려요)
+    if (guideReady && !guideSeen) openGuide();
   }, [guideReady, guideSeen, openGuide]);
   const closeGuide = () => {
     setGuideOpen(false);
@@ -97,11 +97,16 @@ export default function App() {
 
   // 공유 링크(?c=센터id)로 들어오면 그 센터 상세를 바로 열기
   const sharedId = useMemo(sharedCenterIdFromUrl, []);
+  // 첫 방문이면 안내(투어)를 먼저 보여주고, 끝난 뒤(guideSeen)에 그 센터 상세를 엽니다. 한 번만 열어요.
+  const sharedOpened = useRef(false);
   useEffect(() => {
-    if (!sharedId) return;
+    if (!sharedId || sharedOpened.current || !guideReady || !guideSeen) return;
     const c = allCenters.find((x) => x.id === sharedId);
-    if (c) setDetail(c);
-  }, [sharedId, allCenters]);
+    if (c) {
+      sharedOpened.current = true;
+      setDetail(c);
+    }
+  }, [sharedId, allCenters, guideReady, guideSeen]);
 
   // 데이터에 있는 가장 높은 이용 연령 (이보다 높은 나이를 고르면 안내)
   const maxAgeInData = useMemo(() => allCenters.reduce((m, c) => Math.max(m, c.ageMax), 0), [allCenters]);
