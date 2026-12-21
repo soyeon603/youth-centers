@@ -149,7 +149,26 @@ async function geocodeOsm(address: string): Promise<{ lat: number; lng: number }
   return null;
 }
 
-async function geocode(address: string): Promise<{ lat: number; lng: number } | null> {
+/**
+ * 네이버 지도 JS API 주소 검색(브라우저에서 실행)으로 구한 건물 단위 좌표.
+ * scripts/naver-geocode-browser.js 로 만들며, 있으면 OSM 결과보다 우선합니다.
+ */
+const NAVER_GEO_PATH = 'data/naver-geocode.json';
+const naverGeo: Record<string, { lat: number; lng: number } | null> = existsSync(NAVER_GEO_PATH)
+  ? JSON.parse(readFileSync(NAVER_GEO_PATH, 'utf8'))
+  : {};
+/** 이번 실행에서 좌표가 필요했던 주소 목록 (네이버 일괄 변환 입력용) */
+const requested: { name: string; address: string }[] = [];
+const geoStats = { naver: 0, other: 0 };
+
+async function geocode(address: string, name = ''): Promise<{ lat: number; lng: number } | null> {
+  requested.push({ name, address });
+  const n = naverGeo[address];
+  if (n) {
+    geoStats.naver++;
+    return n;
+  }
+  geoStats.other++;
   if (address in cache) return cache[address];
   try {
     const g = (await geocodeNaver(address)) ?? (await geocodeOsm(address));
@@ -251,7 +270,7 @@ async function main() {
       let lat = Number(pick(row, src.fields.lat));
       let lng = Number(pick(row, src.fields.lng));
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || !lat || !lng) {
-        const g = await geocode(address);
+        const g = await geocode(address, name);
         if (!g) { stats.noCoord++; continue; }
         ({ lat, lng } = g);
         stats.geocoded++;
@@ -305,6 +324,8 @@ async function main() {
   }
   console.log(`예약 링크 연결: ${reservable}곳`);
 
+  writeFileSync('data/geocode-addresses.json', JSON.stringify(requested, null, 1));
+  console.log(`좌표 출처: 네이버 ${geoStats.naver}곳, 그 외(OSM 등) ${geoStats.other}곳`);
   writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 1));
   writeFileSync('src/data/centers.json', JSON.stringify(centers, null, 1));
   console.log(`\n완료: ${centers.length}곳 저장 (원본 ${stats.raw}, 숙박 등 제외 ${stats.excluded}, 중복 ${stats.dup}, 지오코딩 ${stats.geocoded}, 좌표 누락 제외 ${stats.noCoord})`);
