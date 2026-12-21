@@ -5,7 +5,7 @@ import { FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center } from '../types'
 export function CenterCard({ center, distance, onPress, withImage }: { center: Center; distance?: number; onPress: () => void; withImage?: boolean }) {
   return (
     <Pressable onPress={onPress} style={s.card}>
-      {withImage && <View style={{ marginBottom: 10 }}><CenterImage center={center} height={120} /></View>}
+      {withImage && <View style={{ marginBottom: 10 }}><CenterImage center={center} height={130} interactive={false} /></View>}
       <View style={s.top}>
         <View style={[s.dot, { backgroundColor: TYPE_COLORS[center.type] }]} />
         <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>

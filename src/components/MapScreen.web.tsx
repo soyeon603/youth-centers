@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CenterCard } from './CenterCard';
+import { CLIENT_ID, loadNaver, type Naver as NaverNS } from '../lib/naverWeb';
 import { TYPE_COLORS, type Center } from '../types';
 
 /**
@@ -9,41 +10,13 @@ import { TYPE_COLORS, type Center } from '../types';
  *
  * 필요: 네이버 클라우드 콘솔 > Application > Web 서비스 URL 에 배포 주소(예: https://xxx.vercel.app) 등록
  */
-const CLIENT_ID = process.env.EXPO_PUBLIC_NAVER_MAP_CLIENT_ID ?? '';
 /** 시작 위치: 한반도 전체 (데이터를 받으면 결과 범위로 맞춤) */
 const START = { lat: 36.3, lng: 127.8, zoom: 7 };
 /** 필터 결과에 맞춰 자동으로 확대할 때의 최대 단계 (너무 가깝게 붙지 않게) */
 const AUTO_MAX_ZOOM = 13;
 const FIT_PADDING = { top: 80, right: 80, bottom: 200, left: 80 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type Naver = any;
-declare global {
-  interface Window {
-    naver?: Naver;
-    navermap_authFailure?: () => void;
-  }
-}
-
-let scriptPromise: Promise<Naver> | null = null;
-function loadNaver(onAuthFail: () => void): Promise<Naver> {
-  window.navermap_authFailure = onAuthFail;
-  if (window.naver?.maps) return Promise.resolve(window.naver);
-  if (!scriptPromise) {
-    scriptPromise = new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(CLIENT_ID)}`;
-      s.async = true;
-      s.onload = () => resolve(window.naver);
-      s.onerror = () => {
-        scriptPromise = null;
-        reject(new Error('load'));
-      };
-      document.head.appendChild(s);
-    });
-  }
-  return scriptPromise;
-}
+type Naver = NaverNS;
 
 function markerIcon(naver: Naver, color: string, on: boolean) {
   const size = on ? 26 : 16;

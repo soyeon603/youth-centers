@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
+import { StreetView } from './StreetView';
 import { TYPE_COLORS, TYPE_LABELS, type Center, type CenterType } from '../types';
 
 /** 유형별 기본 그림 구성: 큰 아이콘 + 배경 장식 */
@@ -57,10 +58,25 @@ function GeneratedArt({ center, height }: { center: Center; height: number }) {
   );
 }
 
-/** 시설 사진이 있으면 사진(출처 표시), 없거나 불러오지 못하면 유형별 기본 그림 */
-export function CenterImage({ center, height = 180 }: { center: Center; height?: number }) {
+/**
+ * 센터 건물 이미지 우선순위
+ *  1) 공식 출처 사진(imageUrl)  2) 네이버 지도 거리뷰(센터 좌표 쪽을 바라봄)  3) 유형별 기본 그림
+ */
+type Props = { center: Center; height?: number; interactive?: boolean };
+
+/** 센터가 바뀌면 상태(거리뷰 실패 여부 등)를 새로 시작 */
+export function CenterImage(props: Props) {
+  return <CenterImageInner key={props.center.id} {...props} />;
+}
+
+function CenterImageInner({ center, height = 180, interactive = true }: Props) {
   const [failed, setFailed] = useState(false);
-  if (!center.imageUrl || failed) return <GeneratedArt center={center} height={height} />;
+  const [noStreet, setNoStreet] = useState(false);
+  if (!center.imageUrl || failed) {
+    if (!noStreet)
+      return <StreetView center={center} height={height} interactive={interactive} onUnavailable={() => setNoStreet(true)} />;
+    return <GeneratedArt center={center} height={height} />;
+  }
   return (
     <View style={[s.box, { height }]}>
       <Image
