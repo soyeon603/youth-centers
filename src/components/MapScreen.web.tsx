@@ -55,9 +55,11 @@ type Props = {
   selected: Center | null;
   onSelect: (c: Center | null) => void;
   onOpen: (c: Center) => void;
+  /** 내 위치 (있으면 파란 점으로 표시) */
+  me?: { lat: number; lng: number } | null;
 };
 
-export function MapScreen({ centers, selected, onSelect, onOpen }: Props) {
+export function MapScreen({ centers, selected, onSelect, onOpen, me }: Props) {
   const el = useRef<HTMLDivElement | null>(null);
   const map = useRef<Naver>(null);
   const markers = useRef<Naver[]>([]);
@@ -121,6 +123,28 @@ export function MapScreen({ centers, selected, onSelect, onOpen }: Props) {
       }
     }
   }, [ready, centers]);
+
+  // 내 위치 표시
+  const meMarker = useRef<Naver>(null);
+  useEffect(() => {
+    const naver = window.naver;
+    if (!ready || !naver) return;
+    if (!me) {
+      meMarker.current?.setMap(null);
+      meMarker.current = null;
+      return;
+    }
+    const pos = new naver.maps.LatLng(me.lat, me.lng);
+    if (meMarker.current) meMarker.current.setPosition(pos);
+    else
+      meMarker.current = new naver.maps.Marker({
+        position: pos,
+        map: map.current,
+        zIndex: 20,
+        clickable: false,
+        icon: { content: '<div style="width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)"></div>', anchor: new naver.maps.Point(11, 11) },
+      });
+  }, [ready, me]);
 
   // 선택 강조: 이전/현재 선택 마커 2개만 바꿈 (마커가 수백 개여도 가볍게)
   const selectedMarker = useRef<{ id: string; color: string } | null>(null);

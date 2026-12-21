@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Center } from '../types';
+import { isQuickActive, QUICK_FILTERS } from './quickFilters';
 import { EMPTY_FILTERS, distanceKm, filterCenters, listSigungu, listSido, listTypes } from './filterCenters';
 
 const base = {
@@ -43,6 +44,28 @@ describe('filterCenters', () => {
     expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, sido: '서울특별시', sigungu: '강남구' }))).toEqual(['b']);
   });
 
+  it('내 주변: 반경 안의 센터만, 위치를 모르면 적용 안 함', () => {
+    const near: Center[] = [
+      { ...centers[0], id: 'n1', lat: 36.8151, lng: 127.1139 }, // 천안시청
+      { ...centers[0], id: 'n2', lat: 36.8334, lng: 127.1437 }, // 약 3.3km
+      { ...centers[0], id: 'n3', lat: 36.79, lng: 127.0 }, // 약 10.5km (아산)
+    ];
+    const me = { lat: 36.8151, lng: 127.1139 };
+    expect(ids(filterCenters(near, { ...EMPTY_FILTERS, nearKm: 3 }, me))).toEqual(['n1']);
+    expect(ids(filterCenters(near, { ...EMPTY_FILTERS, nearKm: 5 }, me))).toEqual(['n1', 'n2']);
+    expect(ids(filterCenters(near, { ...EMPTY_FILTERS, nearKm: 20 }, me))).toEqual(['n1', 'n2', 'n3']);
+    expect(ids(filterCenters(near, { ...EMPTY_FILTERS, nearKm: 3 }, null))).toEqual(['n1', 'n2', 'n3']);
+  });
+
+  it('빠른 찾기 활성 판정', () => {
+    const nearFree = QUICK_FILTERS.find((q) => q.id === 'near_free')!;
+    const study = QUICK_FILTERS.find((q) => q.id === 'study')!;
+    expect(isQuickActive(nearFree, { ...EMPTY_FILTERS, features: ['free_space'], nearKm: 10 })).toBe(true);
+    expect(isQuickActive(nearFree, { ...EMPTY_FILTERS, features: ['free_space'] })).toBe(false);
+    expect(isQuickActive(study, { ...EMPTY_FILTERS, features: ['study'] })).toBe(true);
+    expect(isQuickActive(study, { ...EMPTY_FILTERS, features: ['study', 'cafe'] })).toBe(false);
+  });
+
   it('분류는 선택한 것 중 하나라도 해당(OR)', () => {
     expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, types: ['youth_hub'] }))).toEqual(['b', 'c']);
     expect(ids(filterCenters(centers, { ...EMPTY_FILTERS, types: ['youth_center', 'youth_hub'] }))).toEqual(['a', 'b', 'c']);
@@ -50,12 +73,12 @@ describe('filterCenters', () => {
   });
 
   it('나이+기능+지역+분류 조합', () => {
-    const f = { age: 20, features: ['wifi' as const], types: ['youth_hub' as const], sido: '서울특별시', sigungu: null };
+    const f = { ...EMPTY_FILTERS, age: 20, features: ['wifi' as const], types: ['youth_hub' as const], sido: '서울특별시' };
     expect(ids(filterCenters(centers, f))).toEqual(['b']);
   });
 
   it('나이+기능+지역 조합', () => {
-    const f = { age: 20, features: ['wifi' as const], types: [], sido: '서울특별시', sigungu: null };
+    const f = { ...EMPTY_FILTERS, age: 20, features: ['wifi' as const], sido: '서울특별시' };
     expect(ids(filterCenters(centers, f))).toEqual(['a', 'b']);
   });
 });

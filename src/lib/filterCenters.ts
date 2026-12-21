@@ -9,7 +9,11 @@ export type Filters = {
   types: CenterType[];
   sido: string | null;
   sigungu: string | null;
+  /** 내 위치 기준 반경(km). null이면 거리 필터 없음 (위치를 모르면 적용하지 않음) */
+  nearKm: number | null;
 };
+
+export type LatLng = { lat: number; lng: number };
 
 export const EMPTY_FILTERS: Filters = {
   age: null,
@@ -17,10 +21,12 @@ export const EMPTY_FILTERS: Filters = {
   types: [],
   sido: null,
   sigungu: null,
+  nearKm: null,
 };
 
-export function filterCenters(centers: Center[], f: Filters): Center[] {
+export function filterCenters(centers: Center[], f: Filters, origin?: LatLng | null): Center[] {
   return centers.filter((c) => {
+    if (f.nearKm !== null && origin && distanceKm(origin.lat, origin.lng, c.lat, c.lng) > f.nearKm) return false;
     if (f.age !== null && (f.age < c.ageMin || f.age > c.ageMax)) return false;
     if (f.features.length > 0 && !f.features.every((x) => c.features.includes(x))) return false;
     if (f.types.length > 0 && !f.types.includes(c.type)) return false;

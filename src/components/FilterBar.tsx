@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { listSido, listSigungu, listTypes } from '../lib/filterCenters';
+import { isQuickActive, NEAR_OPTIONS, QUICK_FILTERS, type QuickFilter } from '../lib/quickFilters';
 import { useFilters } from '../store/filters';
 import { AGE_PRESETS, FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center, type Feature } from '../types';
 
@@ -20,15 +21,64 @@ function Chip({ label, active, onPress, dot }: { label: string; active: boolean;
   );
 }
 
-export function FilterBar({ centers, count }: { centers: Center[]; count: number }) {
-  const { age, features, types, sido, sigungu, setAge, toggleFeature, toggleType, clearTypes, setRegion, reset } = useFilters();
+type LocState = 'idle' | 'locating' | 'denied' | 'ok';
+
+export function FilterBar({
+  centers, count, locState, onLocate,
+}: { centers: Center[]; count: number; locState: LocState; onLocate: () => void }) {
+  const filters = useFilters();
+  const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, applyQuick, reset } = filters;
+  const pickQuick = (q: QuickFilter) => {
+    if (isQuickActive(q, filters)) return reset(); // 같은 칩을 다시 누르면 해제
+    applyQuick(q);
+    if (q.needsLocation && locState !== 'ok') onLocate();
+  };
   const typeOptions = listTypes(centers);
   const [regionOpen, setRegionOpen] = useState(false);
   const regionLabel = sido ? (sigungu ? `${sido} ${sigungu}` : sido) : '전체 지역';
-  const hasFilter = age !== null || features.length > 0 || types.length > 0 || !!sido;
+  const hasFilter = age !== null || features.length > 0 || types.length > 0 || !!sido || nearKm !== null;
 
   return (
     <View style={s.wrap}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+        {QUICK_FILTERS.map((q) => {
+          const on = isQuickActive(q, filters);
+          return (
+            <Pressable
+              key={q.id}
+              onPress={() => pickQuick(q)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              style={[s.quick, on && s.quickOn]}
+            >
+              <Text style={[s.quickText, on && s.quickTextOn]}>{q.label}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      {nearKm !== null && (
+        <View style={s.nearRow}>
+          <Text style={s.nearLabel}>
+            {locState === 'ok' ? '내 위치에서' : locState === 'locating' ? '위치 확인 중…' : '위치 권한이 필요해요'}
+          </Text>
+          {locState === 'ok' ? (
+            NEAR_OPTIONS.map((km) => (
+              <Pressable key={km} onPress={() => setNear(km)} style={[s.km, nearKm === km && s.kmOn]}>
+                <Text style={[s.kmText, nearKm === km && s.kmTextOn]}>{km}km</Text>
+              </Pressable>
+            ))
+          ) : locState !== 'locating' ? (
+            <Pressable onPress={onLocate} style={s.km}>
+              <Text style={s.kmText}>위치 허용하기</Text>
+            </Pressable>
+          ) : null}
+          <Pressable onPress={() => setNear(null)} style={s.nearOff}>
+            <Text style={s.nearOffText}>거리 해제</Text>
+          </Pressable>
+        </View>
+      )}
+
       <View style={s.row}>
         <Text style={s.label}>만 나이</Text>
         <Pressable accessibilityLabel="나이 줄이기" style={s.step} onPress={() => setAge(Math.max(5, (age ?? 18) - 1))}>
@@ -68,7 +118,10 @@ export function FilterBar({ centers, count }: { centers: Center[]; count: number
       </ScrollView>
 
       <View style={s.footer}>
-        <Text style={s.count}>{count}곳</Text>
+        <Text style={s.count}>
+          {count}곳
+          {nearKm !== null && locState === 'ok' && count === 0 && nearKm < 20 ? ` · 반경을 ${NEAR_OPTIONS.find((k) => k > nearKm)}km로 넓혀 보세요` : ''}
+        </Text>
         {hasFilter && (
           <Pressable onPress={reset}>
             <Text style={s.reset}>필터 초기화</Text>
@@ -122,6 +175,18 @@ const s = StyleSheet.create({
   chipOn: { backgroundColor: '#2f80ed' },
   chipText: { fontSize: 13, color: '#333' },
   chipTextOn: { color: '#fff', fontWeight: '600' },
+  quick: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 18, backgroundColor: '#eef4ff', borderWidth: 1, borderColor: '#cfe0ff' },
+  quickOn: { backgroundColor: '#2f80ed', borderColor: '#2f80ed' },
+  quickText: { fontSize: 13, color: '#1f5fbf', fontWeight: '600' },
+  quickTextOn: { color: '#fff' },
+  nearRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingBottom: 4, flexWrap: 'wrap' },
+  nearLabel: { fontSize: 12, color: '#555' },
+  km: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, backgroundColor: '#f1f3f5' },
+  kmOn: { backgroundColor: '#1f5fbf' },
+  kmText: { fontSize: 12, color: '#333' },
+  kmTextOn: { color: '#fff', fontWeight: '700' },
+  nearOff: { marginLeft: 'auto' },
+  nearOffText: { fontSize: 12, color: '#eb5757' },
   chipWithDot: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   dotOn: { borderWidth: 1, borderColor: '#fff' },

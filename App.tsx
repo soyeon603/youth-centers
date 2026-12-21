@@ -1,6 +1,6 @@
 import * as Location from 'expo-location';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CenterDetail } from './src/components/CenterDetail';
 import { FilterBar } from './src/components/FilterBar';
@@ -12,25 +12,36 @@ import { useFilters } from './src/store/filters';
 import type { Center } from './src/types';
 
 export default function App() {
-  const { age, features, types, sido, sigungu } = useFilters();
+  const { age, features, types, sido, sigungu, nearKm } = useFilters();
   const { centers: allCenters, isSample: usingSampleData } = useCenters();
   const [tab, setTab] = useState<'map' | 'list'>('map');
   const [selected, setSelected] = useState<Center | null>(null);
   const [detail, setDetail] = useState<Center | null>(null);
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
 
-  useEffect(() => {
-    (async () => {
+  const [locState, setLocState] = useState<'idle' | 'locating' | 'denied' | 'ok'>('idle');
+
+  // 내 위치 요청 (앱 시작 시 1회, '내 주변' 빠른 찾기를 누를 때 다시)
+  const locate = useCallback(async () => {
+    try {
+      setLocState('locating');
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return;
+      if (status !== 'granted') return setLocState('denied');
       const p = await Location.getCurrentPositionAsync({});
       setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
-    })().catch(() => {});
+      setLocState('ok');
+    } catch {
+      setLocState('denied');
+    }
   }, []);
 
+  useEffect(() => {
+    locate();
+  }, [locate]);
+
   const filtered = useMemo(
-    () => filterCenters(allCenters, { age, features, types, sido, sigungu }),
-    [allCenters, age, features, types, sido, sigungu],
+    () => filterCenters(allCenters, { age, features, types, sido, sigungu, nearKm }, me),
+    [allCenters, age, features, types, sido, sigungu, nearKm, me],
   );
 
   const distances = useMemo(() => {
@@ -64,10 +75,10 @@ export default function App() {
         </View>
       </View>
       {usingSampleData && <Text style={s.banner}>샘플 데이터입니다 (실데이터는 data:build 후 표시)</Text>}
-      <FilterBar centers={allCenters} count={filtered.length} />
+      <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} />
       <View style={{ flex: 1 }}>
         {tab === 'map' ? (
-          <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} />
+          <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} me={me} />
         ) : (
           <ListScreen centers={sorted} distances={distances} onOpen={setDetail} />
         )}
