@@ -1,15 +1,20 @@
+import { CenterImage } from './CenterImage';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center } from '../types';
 
-export function CenterCard({ center, distance, onPress }: { center: Center; distance?: number; onPress: () => void }) {
+export function CenterCard({ center, distance, onPress, withImage }: { center: Center; distance?: number; onPress: () => void; withImage?: boolean }) {
   return (
     <Pressable onPress={onPress} style={s.card}>
+      {withImage && <View style={{ marginBottom: 10 }}><CenterImage center={center} height={120} /></View>}
       <View style={s.top}>
         <View style={[s.dot, { backgroundColor: TYPE_COLORS[center.type] }]} />
         <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
         {distance !== undefined && <Text style={s.dist}>{distance < 1 ? `${Math.round(distance * 1000)}m` : `${distance.toFixed(1)}km`}</Text>}
       </View>
-      <Text style={s.name}>{center.name}</Text>
+      <Text style={s.name}>
+        {center.name}
+        {center.reservationUrl ? <Text style={s.badge}>  예약 가능</Text> : null}
+      </Text>
       <Text style={s.addr} numberOfLines={1}>{center.address}</Text>
       <Text style={s.meta}>
         만 {center.ageMin}~{center.ageMax}세{center.ageIsDefault ? ' (확인 필요)' : ''} ·{' '}
@@ -26,6 +31,7 @@ const s = StyleSheet.create({
   type: { fontSize: 12, color: '#666', flex: 1 },
   dist: { fontSize: 12, color: '#2f80ed', fontWeight: '600' },
   name: { fontSize: 16, fontWeight: '700' },
+  badge: { fontSize: 12, fontWeight: '700', color: '#2f80ed' },
   addr: { fontSize: 13, color: '#555' },
   meta: { fontSize: 12, color: '#777', marginTop: 2 },
 });

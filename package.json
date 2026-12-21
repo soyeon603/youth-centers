@@ -33,7 +33,8 @@
     "data:build": "node --env-file-if-exists=.env --import tsx scripts/build-data.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "data:sql": "node --import tsx scripts/centers-to-sql.ts"
+    "data:sql": "node --import tsx scripts/centers-to-sql.ts",
+    "data:eshare": "node --env-file-if-exists=.env --import tsx scripts/fetch-eshare.ts"
   },
   "private": true
 }

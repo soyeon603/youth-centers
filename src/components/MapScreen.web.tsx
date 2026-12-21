@@ -12,6 +12,9 @@ import { TYPE_COLORS, type Center } from '../types';
 const CLIENT_ID = process.env.EXPO_PUBLIC_NAVER_MAP_CLIENT_ID ?? '';
 /** 시작 위치: 한반도 전체 (데이터를 받으면 결과 범위로 맞춤) */
 const START = { lat: 36.3, lng: 127.8, zoom: 7 };
+/** 필터 결과에 맞춰 자동으로 확대할 때의 최대 단계 (너무 가깝게 붙지 않게) */
+const AUTO_MAX_ZOOM = 13;
+const FIT_PADDING = { top: 80, right: 80, bottom: 200, left: 80 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Naver = any;
@@ -115,11 +118,12 @@ export function MapScreen({ centers, selected, onSelect, onOpen, me }: Props) {
       lastFitKey.current = fitKey;
       if (centers.length === 1) {
         map.current.setCenter(new naver.maps.LatLng(centers[0].lat, centers[0].lng));
-        map.current.setZoom(15);
+        map.current.setZoom(AUTO_MAX_ZOOM);
       } else {
         const b = new naver.maps.LatLngBounds();
         centers.forEach((c) => b.extend(new naver.maps.LatLng(c.lat, c.lng)));
-        map.current.fitBounds(b, { top: 50, right: 50, bottom: 160, left: 50 });
+        map.current.fitBounds(b, FIT_PADDING);
+        if (map.current.getZoom() > AUTO_MAX_ZOOM) map.current.setZoom(AUTO_MAX_ZOOM);
       }
     }
   }, [ready, centers]);
@@ -199,7 +203,7 @@ export function MapScreen({ centers, selected, onSelect, onOpen, me }: Props) {
       )}
       {selected && (
         <View style={s.sheet}>
-          <CenterCard center={selected} onPress={() => onOpen(selected)} />
+          <CenterCard center={selected} withImage onPress={() => onOpen(selected)} />
         </View>
       )}
     </View>

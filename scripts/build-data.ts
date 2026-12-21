@@ -33,6 +33,8 @@ type Source = {
   joinAddress?: boolean;
 };
 
+/** data/reservations.json: { "센터 이름": { "url": "...", "source": "공유누리" } } — 확인된 예약 페이지만 */
+type Reservations = Record<string, { url: string; source?: string; image?: string }>;
 type Enrich = Record<string, Partial<Pick<Center, 'features' | 'ageMin' | 'ageMax' | 'hours' | 'phone' | 'homepage'>>>;
 
 const KEY = process.env.DATA_GO_KR_KEY;
@@ -285,6 +287,23 @@ async function main() {
       centers.push(base);
     }
   }
+
+  // 확인된 예약 페이지만 연결 (공유누리 매칭 결과 + 수동 확인분)
+  const reservations: Reservations = existsSync('data/reservations.json')
+    ? JSON.parse(readFileSync('data/reservations.json', 'utf8'))
+    : {};
+  let reservable = 0;
+  for (const c of centers) {
+    const r = reservations[c.name.replace(/\s/g, '')] ?? reservations[c.name];
+    if (r?.url && /^https?:\/\//.test(r.url)) {
+      c.reservationUrl = r.url;
+      c.reservationSource = r.source;
+      // 공유누리 자원 사진이 있으면 시설 이미지로 사용 (출처 표시)
+      if (r.image) { c.imageUrl = r.image; c.imageSource = r.source; }
+      reservable++;
+    }
+  }
+  console.log(`예약 링크 연결: ${reservable}곳`);
 
   writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 1));
   writeFileSync('src/data/centers.json', JSON.stringify(centers, null, 1));

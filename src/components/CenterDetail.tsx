@@ -1,4 +1,5 @@
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { CenterImage } from './CenterImage';
 import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
@@ -11,6 +12,7 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
     <View style={s.root}>
       <Pressable onPress={onBack} style={s.back}><Text style={s.backText}>‹ 뒤로</Text></Pressable>
       <ScrollView contentContainerStyle={s.body}>
+        <CenterImage center={center} height={200} />
         <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
         <Text style={s.name}>{center.name}</Text>
         <Row k="주소" v={center.address} />
@@ -25,6 +27,18 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
         {center.homepage && (
           <Pressable onPress={() => Linking.openURL(center.homepage!)}>
             <Row k="홈페이지" v={center.homepage} link />
+          </Pressable>
+        )}
+        {center.reservationUrl && (
+          <Pressable
+            style={s.reserve}
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(center.reservationUrl!)}
+          >
+            <Text style={s.reserveText}>예약하기</Text>
+            <Text style={s.reserveSub}>
+              {center.reservationSource ? `${center.reservationSource} 예약 페이지로 이동` : '예약 페이지로 이동'}
+            </Text>
           </Pressable>
         )}
         <Pressable style={s.btn} onPress={route}><Text style={s.btnText}>네이버 지도로 길찾기</Text></Pressable>
@@ -53,6 +67,9 @@ const s = StyleSheet.create({
   k: { width: 64, color: '#888', fontSize: 14 },
   v: { flex: 1, fontSize: 14 },
   link: { color: '#2f80ed' },
+  reserve: { marginTop: 16, backgroundColor: '#2f80ed', padding: 14, borderRadius: 10, alignItems: 'center' },
+  reserveText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  reserveSub: { color: '#dbe8ff', fontSize: 12, marginTop: 2 },
   btn: { marginTop: 16, backgroundColor: '#03c75a', padding: 14, borderRadius: 10, alignItems: 'center' },
   btnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
 });

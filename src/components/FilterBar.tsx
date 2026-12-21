@@ -35,8 +35,17 @@ export function FilterBar({
   };
   const typeOptions = listTypes(centers);
   const [regionOpen, setRegionOpen] = useState(false);
+  // 상세 필터는 기본으로 접어 두고, 요약 줄을 눌러 펼침
+  const [open, setOpen] = useState(false);
   const regionLabel = sido ? (sigungu ? `${sido} ${sigungu}` : sido) : '전체 지역';
   const hasFilter = age !== null || features.length > 0 || types.length > 0 || !!sido || nearKm !== null;
+  const summary = [
+    age !== null ? `만 ${age}세` : null,
+    sido ? regionLabel : null,
+    nearKm !== null ? `내 주변 ${nearKm}km` : null,
+    ...types.map((t) => TYPE_LABELS[t]),
+    ...features.map((f) => FEATURE_LABELS[f]),
+  ].filter(Boolean) as string[];
 
   return (
     <View style={s.wrap}>
@@ -57,6 +66,34 @@ export function FilterBar({
         })}
       </ScrollView>
 
+      <View style={s.bar}>
+        <Pressable
+          style={s.toggle}
+          onPress={() => setOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open }}
+          accessibilityLabel={open ? '상세 필터 접기' : '상세 필터 펼치기'}
+        >
+          <Text style={s.toggleText}>{open ? '필터 접기 ▴' : '필터 ▾'}</Text>
+          {!open && (
+            <Text style={s.summary} numberOfLines={1}>
+              {summary.length ? summary.join(' · ') : '나이 · 지역 · 분류 · 기능'}
+            </Text>
+          )}
+        </Pressable>
+        <Text style={s.count}>{count}곳</Text>
+        {hasFilter && (
+          <Pressable onPress={reset} hitSlop={8}>
+            <Text style={s.reset}>초기화</Text>
+          </Pressable>
+        )}
+      </View>
+      {nearKm !== null && locState === 'ok' && count === 0 && nearKm < 20 && (
+        <Text style={s.hint}>반경을 {NEAR_OPTIONS.find((k) => k > nearKm)}km로 넓혀 보세요</Text>
+      )}
+
+      {open && (
+      <View>
       {nearKm !== null && (
         <View style={s.nearRow}>
           <Text style={s.nearLabel}>
@@ -116,18 +153,8 @@ export function FilterBar({
           <Chip key={f} label={FEATURE_LABELS[f]} active={features.includes(f)} onPress={() => toggleFeature(f)} />
         ))}
       </ScrollView>
-
-      <View style={s.footer}>
-        <Text style={s.count}>
-          {count}곳
-          {nearKm !== null && locState === 'ok' && count === 0 && nearKm < 20 ? ` · 반경을 ${NEAR_OPTIONS.find((k) => k > nearKm)}km로 넓혀 보세요` : ''}
-        </Text>
-        {hasFilter && (
-          <Pressable onPress={reset}>
-            <Text style={s.reset}>필터 초기화</Text>
-          </Pressable>
-        )}
       </View>
+      )}
 
       <Modal visible={regionOpen} animationType="slide" transparent onRequestClose={() => setRegionOpen(false)}>
         <View style={s.modalBg}>
@@ -175,6 +202,11 @@ const s = StyleSheet.create({
   chipOn: { backgroundColor: '#2f80ed' },
   chipText: { fontSize: 13, color: '#333' },
   chipTextOn: { color: '#fff', fontWeight: '600' },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 6 },
+  toggle: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 },
+  toggleText: { fontSize: 13, fontWeight: '700', color: '#333' },
+  summary: { flex: 1, fontSize: 12, color: '#777' },
+  hint: { fontSize: 12, color: '#eb5757', paddingHorizontal: 12, paddingBottom: 4 },
   quick: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 18, backgroundColor: '#eef4ff', borderWidth: 1, borderColor: '#cfe0ff' },
   quickOn: { backgroundColor: '#2f80ed', borderColor: '#2f80ed' },
   quickText: { fontSize: 13, color: '#1f5fbf', fontWeight: '600' },

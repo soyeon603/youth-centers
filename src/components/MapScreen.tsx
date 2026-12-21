@@ -45,9 +45,9 @@ function render(){
     markers[c.id]={m:m,color:c.color};
   });
   if(data.length){
-    if(data.length===1){map.setCenter(new naver.maps.LatLng(data[0].lat,data[0].lng));map.setZoom(15);}
+    if(data.length===1){map.setCenter(new naver.maps.LatLng(data[0].lat,data[0].lng));map.setZoom(13);}
     else{var b=new naver.maps.LatLngBounds();data.forEach(function(c){b.extend(new naver.maps.LatLng(c.lat,c.lng))});
-      map.fitBounds(b,{top:50,right:50,bottom:160,left:50});}
+      map.fitBounds(b,{top:80,right:80,bottom:200,left:80});if(map.getZoom()>13)map.setZoom(13);}
   }
 }
 window.setData=function(d,sel){data=d;selectedId=sel;render()};
@@ -154,7 +154,7 @@ export function MapScreen({ centers, selected, onSelect, onOpen, me }: Props) {
       )}
       {selected && (
         <View style={s.sheet}>
-          <CenterCard center={selected} onPress={() => onOpen(selected)} />
+          <CenterCard center={selected} withImage onPress={() => onOpen(selected)} />
         </View>
       )}
     </View>

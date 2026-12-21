@@ -27,6 +27,13 @@ export type Center = {
   phone?: string;
   homepage?: string;
   hours?: string;
+  /** 온라인 예약 페이지 (근거가 있는 센터만). 없으면 예약하기 버튼을 숨김 */
+  reservationUrl?: string;
+  /** 예약 링크 출처 (예: '공유누리', '센터 홈페이지') */
+  reservationSource?: string;
+  /** 시설 사진 (출처를 밝힐 수 있는 공식 경로에서 온 것만). 없으면 유형별 기본 그림 */
+  imageUrl?: string;
+  imageSource?: string;
   ageMin: number;
   ageMax: number;
   /** true면 연령이 유형 기본값(공공데이터에 연령 정보 없음) */
