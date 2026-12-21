@@ -21,11 +21,21 @@ function Chip({ label, active, onPress, dot }: { label: string; active: boolean;
   );
 }
 
+/** 좁은 화면은 가로 스크롤, 넓은 화면(왼쪽 패널)은 줄바꿈해서 모두 보이게 */
+function ChipRow({ wrap, children }: { wrap?: boolean; children: React.ReactNode }) {
+  if (wrap) return <View style={[s.chips, s.chipsWrap]}>{children}</View>;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+      {children}
+    </ScrollView>
+  );
+}
+
 type LocState = 'idle' | 'locating' | 'denied' | 'ok';
 
 export function FilterBar({
-  centers, count, locState, onLocate, openOnly, onToggleOpen,
-}: { centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
+  centers, count, locState, onLocate, openOnly, onToggleOpen, wrap,
+}: { wrap?: boolean; centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
   const filters = useFilters();
   const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, applyQuick, reset } = filters;
   const pickQuick = (q: QuickFilter) => {
@@ -49,7 +59,7 @@ export function FilterBar({
 
   return (
     <View style={s.wrap}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+      <ChipRow wrap={wrap}>
         <Pressable
           onPress={onToggleOpen}
           accessibilityRole="button"
@@ -72,7 +82,7 @@ export function FilterBar({
             </Pressable>
           );
         })}
-      </ScrollView>
+      </ChipRow>
 
       <View style={s.bar}>
         <Pressable
@@ -138,13 +148,13 @@ export function FilterBar({
         </Pressable>
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+      <ChipRow wrap={wrap}>
         <Chip label="전체 나이" active={age === null} onPress={() => setAge(null)} />
         {AGE_PRESETS.map((p) => (
           <Chip key={p.label} label={p.label} active={age === p.age} onPress={() => setAge(p.age)} />
         ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+      </ChipRow>
+      <ChipRow wrap={wrap}>
         <Chip label="전체 분류" active={types.length === 0} onPress={clearTypes} />
         {typeOptions.map(({ type, count: n }) => (
           <Chip
@@ -155,12 +165,12 @@ export function FilterBar({
             onPress={() => toggleType(type)}
           />
         ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+      </ChipRow>
+      <ChipRow wrap={wrap}>
         {FEATURES.map((f) => (
           <Chip key={f} label={FEATURE_LABELS[f]} active={features.includes(f)} onPress={() => toggleFeature(f)} />
         ))}
-      </ScrollView>
+      </ChipRow>
       </View>
       )}
 
@@ -206,6 +216,7 @@ const s = StyleSheet.create({
   region: { flex: 1, alignItems: 'flex-end' },
   regionText: { fontSize: 13, color: '#2f80ed', fontWeight: '600' },
   chips: { paddingHorizontal: 12, paddingVertical: 4, gap: 6 },
+  chipsWrap: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: '#f1f3f5' },
   chipOn: { backgroundColor: '#2f80ed' },
   chipText: { fontSize: 13, color: '#333' },

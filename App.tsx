@@ -1,7 +1,7 @@
 import * as Location from 'expo-location';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { CenterDetail } from './src/components/CenterDetail';
 import { FeedbackModal } from './src/components/FeedbackModal';
 import { FilterBar } from './src/components/FilterBar';
@@ -23,6 +23,10 @@ export default function App() {
   const [detail, setDetail] = useState<Center | null>(null);
   const [favOnly, setFavOnly] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  // 넓은 화면(PC)은 지도 사이트처럼: 상단 바 + 왼쪽 패널(필터·목록) + 오른쪽 지도
+  const { width } = useWindowDimensions();
+  const wide = Platform.OS === 'web' && width >= 900;
   const [openOnly, setOpenOnly] = useState(false);
   // '지금 열려 있음'은 1분마다 다시 계산
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -62,8 +66,11 @@ export default function App() {
     let list = favOnly ? matched.filter((c) => favIds.includes(c.id)) : matched;
     // 운영시간을 해석할 수 있고 지금 운영 중인 센터만 (알 수 없는 곳은 제외)
     if (openOnly) list = list.filter((c) => openStatus(c.hours, new Date(nowMs)) === 'open');
+    // 이름·주소 검색 (공백 무시)
+    const q = query.replace(/\s+/g, '').toLowerCase();
+    if (q) list = list.filter((c) => (c.name + c.address).replace(/\s+/g, '').toLowerCase().includes(q));
     return list;
-  }, [matched, favOnly, favIds, openOnly, nowMs]);
+  }, [matched, favOnly, favIds, openOnly, nowMs, query]);
 
   // 공유 링크(?c=센터id)로 들어오면 그 센터 상세를 바로 열기
   const sharedId = useMemo(sharedCenterIdFromUrl, []);
@@ -93,30 +100,52 @@ export default function App() {
 
   if (detail) return <CenterDetail center={detail} onBack={() => setDetail(null)} />;
 
-  return (
-    <View style={s.root}>
-      <StatusBar style="dark" />
-      <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-      <View style={s.header}>
-        <Text style={s.title} numberOfLines={1}>청소년·청년 센터</Text>
-        <View style={s.headerRight}>
-          <Pressable onPress={() => setFeedbackOpen(true)} style={s.mailBtn} accessibilityRole="button" accessibilityLabel="문의·수정 요청">
-            <Text style={s.mailText}>문의사항</Text>
-          </Pressable>
-          <Pressable onPress={() => setFavOnly((v) => !v)} style={[s.favBtn, favOnly && s.favBtnOn]} accessibilityRole="button">
-            <Text style={[s.favText, favOnly && s.favTextOn]}>{favOnly ? '♥' : '♡'} {favIds.length}</Text>
-          </Pressable>
-        <View style={s.tabs}>
-          {(['map', 'list'] as const).map((t) => (
-            <Pressable key={t} onPress={() => setTab(t)} style={[s.tab, tab === t && s.tabOn]}>
-              <Text style={[s.tabText, tab === t && s.tabTextOn]}>{t === 'map' ? '지도' : '목록'}</Text>
-            </Pressable>
-          ))}
-        </View>
-        </View>
-      </View>
-      {usingSampleData && <Text style={s.banner}>샘플 데이터입니다 (실데이터는 data:build 후 표시)</Text>}
-      <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} openOnly={openOnly} onToggleOpen={() => setOpenOnly((v) => !v)} />
+  const brand = (
+    <View style={s.brand}>
+      <View style={s.logo}><Text style={s.logoText}>센</Text></View>
+      <Text style={s.title} numberOfLines={1}>청소년·청년 센터</Text>
+    </View>
+  );
+  const search = (
+    <View style={[s.searchBox, wide && s.searchBoxWide]}>
+      <Text style={s.searchIcon}>🔍</Text>
+      <TextInput
+        value={query}
+        onChangeText={setQuery}
+        placeholder="센터 이름이나 주소로 검색"
+        placeholderTextColor="#9aa1a9"
+        style={s.searchInput}
+        returnKeyType="search"
+        accessibilityLabel="센터 검색"
+      />
+      {query ? (
+        <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="검색어 지우기">
+          <Text style={s.clear}>✕</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+  const actions = (
+    <View style={s.actions}>
+      <Pressable onPress={() => setFeedbackOpen(true)} style={s.navBtn} accessibilityRole="button" accessibilityLabel="문의·수정 요청">
+        <Text style={s.navText}>문의사항</Text>
+      </Pressable>
+      <Pressable onPress={() => setFavOnly((v) => !v)} style={[s.navBtn, favOnly && s.navBtnOn]} accessibilityRole="button" accessibilityLabel="저장한 센터만 보기">
+        <Text style={[s.navText, favOnly && s.navTextOn]}>{favOnly ? '♥' : '♡'} 저장 {favIds.length}</Text>
+      </Pressable>
+    </View>
+  );
+  const tabs = (
+    <View style={s.tabs}>
+      {(['map', 'list'] as const).map((t) => (
+        <Pressable key={t} onPress={() => setTab(t)} style={[s.tab, tab === t && s.tabOn]} accessibilityRole="button">
+          <Text style={[s.tabText, tab === t && s.tabTextOn]}>{t === 'map' ? '지도' : '목록'}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+  const hints = (
+    <>
       {age !== null && maxAgeInData > 0 && age > maxAgeInData && matched.length === 0 && (
         <Text style={s.hint}>
           만 {age}세가 이용할 수 있는 센터가 없어요. 이 앱의 센터는 청소년시설·꿈드림센터 중심이라 이용 연령이 만 {maxAgeInData}세까지예요.
@@ -130,33 +159,107 @@ export default function App() {
       {favOnly && filtered.length === 0 && (
         <Text style={s.hint}>저장한 센터가 없어요. 센터 카드의 ♡를 눌러 저장해 보세요.</Text>
       )}
-      <View style={{ flex: 1 }}>
-        {tab === 'map' ? (
-          <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} me={me} />
-        ) : (
-          <ListScreen centers={sorted} distances={distances} onOpen={setDetail} />
-        )}
-      </View>
+    </>
+  );
+  const filterBar = (
+    <FilterBar
+      wrap={wide}
+      centers={allCenters}
+      count={filtered.length}
+      locState={locState}
+      onLocate={locate}
+      openOnly={openOnly}
+      onToggleOpen={() => setOpenOnly((v) => !v)}
+    />
+  );
+
+  return (
+    <View style={s.root}>
+      <StatusBar style="dark" />
+      <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      {wide ? (
+        <View style={[s.topBar, s.topBarWide]}>
+          {brand}
+          {search}
+          {actions}
+        </View>
+      ) : (
+        <View style={s.topBar}>
+          <View style={s.row}>{brand}{actions}</View>
+          <View style={[s.row, { marginTop: 8 }]}>{search}{tabs}</View>
+        </View>
+      )}
+      {usingSampleData && <Text style={s.banner}>샘플 데이터입니다 (실데이터는 data:build 후 표시)</Text>}
+      {wide ? (
+        <View style={s.body}>
+          <View style={s.panel}>
+            {filterBar}
+            {hints}
+            <ListScreen centers={sorted} distances={distances} onOpen={setDetail} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} me={me} />
+          </View>
+        </View>
+      ) : (
+        <>
+          {filterBar}
+          {hints}
+          <View style={{ flex: 1 }}>
+            {tab === 'map' ? (
+              <MapScreen centers={filtered} selected={selected} onSelect={setSelected} onOpen={setDetail} me={me} />
+            ) : (
+              <ListScreen centers={sorted} distances={distances} onOpen={setDetail} />
+            )}
+          </View>
+        </>
+      )}
     </View>
   );
 }
 
+const BLUE = '#2f80ed';
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff' },
-  header: { paddingTop: 54, paddingHorizontal: 14, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 16, fontWeight: '800', flexShrink: 1 },
-  mailBtn: { paddingHorizontal: 8, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f1f3f5' },
-  mailText: { fontSize: 11, color: '#555', fontWeight: '600' },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  favBtn: { paddingHorizontal: 8, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f1f3f5' },
-  favBtnOn: { backgroundColor: '#fff1f1' },
-  favText: { fontSize: 13, color: '#555', fontWeight: '600' },
-  favTextOn: { color: '#e5484d' },
-  hint: { backgroundColor: '#eef5ff', color: '#2a5db0', fontSize: 12, paddingHorizontal: 14, paddingVertical: 8, lineHeight: 17 },
-  tabs: { flexDirection: 'row', backgroundColor: '#f1f3f5', borderRadius: 16 },
-  tab: { paddingHorizontal: 11, paddingVertical: 6, borderRadius: 16 },
-  tabOn: { backgroundColor: '#2f80ed' },
+  topBar: {
+    paddingTop: Platform.OS === 'web' ? 10 : 54,
+    paddingHorizontal: 14,
+    paddingBottom: 10,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e6e9ed',
+    zIndex: 5,
+    ...(Platform.OS === 'web' ? ({ boxShadow: '0 1px 6px rgba(0,0,0,0.06)' } as object) : null),
+  },
+  topBarWide: { flexDirection: 'row', alignItems: 'center', gap: 20, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  logo: { width: 28, height: 28, borderRadius: 8, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' },
+  logoText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  title: { fontSize: 17, fontWeight: '800', color: '#1b1f24', flexShrink: 1 },
+  searchBox: {
+    flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 38,
+    backgroundColor: '#f1f3f5', borderRadius: 19, paddingHorizontal: 14,
+  },
+  searchBoxWide: { maxWidth: 560, backgroundColor: '#fff', borderWidth: 1, borderColor: '#d5d9df', height: 40 },
+  searchIcon: { fontSize: 13 },
+  searchInput: { flex: 1, fontSize: 14, color: '#1b1f24', paddingVertical: 0, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null) },
+  clear: { fontSize: 13, color: '#8a9099' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 'auto' },
+  navBtn: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 16, backgroundColor: '#f1f3f5' },
+  navBtnOn: { backgroundColor: '#fff1f1' },
+  navText: { fontSize: 12.5, color: '#444', fontWeight: '600' },
+  navTextOn: { color: '#e5484d' },
+  tabs: { flexDirection: 'row', backgroundColor: '#f1f3f5', borderRadius: 19, padding: 3 },
+  tab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16 },
+  tabOn: { backgroundColor: BLUE },
   tabText: { fontSize: 13, color: '#333' },
   tabTextOn: { color: '#fff', fontWeight: '700' },
+  body: { flex: 1, flexDirection: 'row' },
+  panel: {
+    width: 400, backgroundColor: '#fff', borderRightWidth: 1, borderRightColor: '#e6e9ed', zIndex: 4,
+    ...(Platform.OS === 'web' ? ({ boxShadow: '2px 0 8px rgba(0,0,0,0.05)' } as object) : null),
+  },
+  hint: { backgroundColor: '#eef5ff', color: '#2a5db0', fontSize: 12, paddingHorizontal: 14, paddingVertical: 8, lineHeight: 17 },
   banner: { backgroundColor: '#fff8e1', color: '#8a6d00', fontSize: 11, textAlign: 'center', paddingVertical: 3 },
 });
