@@ -5,6 +5,7 @@ import { Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, 
 import { CenterDetail } from './src/components/CenterDetail';
 import { FeedbackModal } from './src/components/FeedbackModal';
 import { FilterBar } from './src/components/FilterBar';
+import { GuideModal } from './src/components/GuideModal';
 import { ListScreen } from './src/components/ListScreen';
 import { MapScreen } from './src/components/MapScreen';
 import { useCenters } from './src/data/useCenters';
@@ -13,6 +14,7 @@ import { openStatus } from './src/lib/openNow';
 import { sharedCenterIdFromUrl } from './src/lib/shareCenter';
 import { useFavorites } from './src/store/favorites';
 import { useFilters } from './src/store/filters';
+import { useGuide } from './src/store/guide';
 import type { Center } from './src/types';
 
 export default function App() {
@@ -24,6 +26,18 @@ export default function App() {
   const [favOnly, setFavOnly] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [query, setQuery] = useState('');
+  // 처음 접속하면 사용 안내 팝업을 띄우고, 닫으면 기억해서 다시 띄우지 않음 ('사용법' 버튼으로 다시 볼 수 있음)
+  const guideSeen = useGuide((st) => st.seen);
+  const guideReady = useGuide((st) => st.hydrated);
+  const markGuideSeen = useGuide((st) => st.markSeen);
+  const [guideOpen, setGuideOpen] = useState(false);
+  useEffect(() => {
+    if (guideReady && !guideSeen) setGuideOpen(true);
+  }, [guideReady, guideSeen]);
+  const closeGuide = () => {
+    setGuideOpen(false);
+    markGuideSeen();
+  };
   // 넓은 화면(PC)은 지도 사이트처럼: 상단 바 + 왼쪽 패널(필터·목록) + 오른쪽 지도
   const { width } = useWindowDimensions();
   const wide = Platform.OS === 'web' && width >= 900;
@@ -127,11 +141,14 @@ export default function App() {
   );
   const actions = (
     <View style={s.actions}>
+      <Pressable onPress={() => setGuideOpen(true)} style={s.navBtn} accessibilityRole="button" accessibilityLabel="사용법 보기">
+        <Text style={s.navText}>사용법</Text>
+      </Pressable>
       <Pressable onPress={() => setFeedbackOpen(true)} style={s.navBtn} accessibilityRole="button" accessibilityLabel="문의·수정 요청">
         <Text style={s.navText}>문의사항</Text>
       </Pressable>
       <Pressable onPress={() => setFavOnly((v) => !v)} style={[s.navBtn, favOnly && s.navBtnOn]} accessibilityRole="button" accessibilityLabel="저장한 센터만 보기">
-        <Text style={[s.navText, favOnly && s.navTextOn]}>{favOnly ? '♥' : '♡'} 저장 {favIds.length}</Text>
+        <Text style={[s.navText, favOnly && s.navTextOn]}>{favOnly ? '♥' : '♡'} {wide ? '저장 ' : ''}{favIds.length}</Text>
       </Pressable>
     </View>
   );
@@ -177,6 +194,7 @@ export default function App() {
     <View style={s.root}>
       <StatusBar style="dark" />
       <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      <GuideModal visible={guideOpen} onClose={closeGuide} />
       {wide ? (
         <View style={[s.topBar, s.topBarWide]}>
           {brand}
