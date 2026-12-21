@@ -1,11 +1,13 @@
 import { CenterImage } from './CenterImage';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { openStatus } from '../lib/openNow';
 import { useFavorites } from '../store/favorites';
 import { FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterCard({ center, distance, onPress, withImage }: { center: Center; distance?: number; onPress: () => void; withImage?: boolean }) {
   const saved = useFavorites((st) => st.ids.includes(center.id));
   const toggle = useFavorites((st) => st.toggle);
+  const open = openStatus(center.hours) === 'open';
   return (
     <Pressable onPress={onPress} style={s.card}>
       {withImage && <View style={{ marginBottom: 10 }}><CenterImage center={center} height={130} interactive={false} /></View>}
@@ -24,6 +26,7 @@ export function CenterCard({ center, distance, onPress, withImage }: { center: C
       </View>
       <Text style={s.name}>
         {center.name}
+        {open ? <Text style={s.openBadge}>  운영 중</Text> : null}
         {center.reservationUrl ? <Text style={s.badge}>  예약 가능</Text> : null}
       </Text>
       <Text style={s.addr} numberOfLines={1}>{center.address}</Text>
@@ -44,6 +47,7 @@ const s = StyleSheet.create({
   heartOn: { color: '#e5484d' },
   dist: { fontSize: 12, color: '#2f80ed', fontWeight: '600' },
   name: { fontSize: 16, fontWeight: '700' },
+  openBadge: { fontSize: 12, fontWeight: '700', color: '#1f9d55' },
   badge: { fontSize: 12, fontWeight: '700', color: '#2f80ed' },
   addr: { fontSize: 13, color: '#555' },
   meta: { fontSize: 12, color: '#777', marginTop: 2 },

@@ -34,6 +34,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "data:sql": "node --import tsx scripts/centers-to-sql.ts",
+    "data:spaces": "node --import tsx scripts/build-spaces.ts",
     "data:eshare": "node --env-file-if-exists=.env --import tsx scripts/fetch-eshare.ts"
   },
   "private": true

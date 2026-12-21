@@ -24,8 +24,8 @@ function Chip({ label, active, onPress, dot }: { label: string; active: boolean;
 type LocState = 'idle' | 'locating' | 'denied' | 'ok';
 
 export function FilterBar({
-  centers, count, locState, onLocate,
-}: { centers: Center[]; count: number; locState: LocState; onLocate: () => void }) {
+  centers, count, locState, onLocate, openOnly, onToggleOpen,
+}: { centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
   const filters = useFilters();
   const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, applyQuick, reset } = filters;
   const pickQuick = (q: QuickFilter) => {
@@ -50,6 +50,14 @@ export function FilterBar({
   return (
     <View style={s.wrap}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
+        <Pressable
+          onPress={onToggleOpen}
+          accessibilityRole="button"
+          accessibilityState={{ selected: openOnly }}
+          style={[s.quick, openOnly && s.quickOn]}
+        >
+          <Text style={[s.quickText, openOnly && s.quickTextOn]}>🟢 지금 열려 있음</Text>
+        </Pressable>
         {QUICK_FILTERS.map((q) => {
           const on = isQuickActive(q, filters);
           return (

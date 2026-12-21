@@ -13,7 +13,8 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { DEFAULT_AGE, type Center, type CenterType, type Feature } from '../src/types';
+import { parseHours } from '../src/lib/openNow';
+import { DEFAULT_AGE, type Center, type CenterType, type Feature, type Space } from '../src/types';
 
 type Source = {
   name: string;
@@ -323,6 +324,46 @@ async function main() {
     }
   }
   console.log(`예약 링크 연결: ${reservable}곳`);
+
+  // 공간별 이용 안내 (청소년활동공간 데이터, scripts/build-spaces.ts 로 만든 data/spaces.json)
+  if (existsSync('data/spaces.json')) {
+    type Fac = { name: string; address: string; phone?: string; spaces: Space[] };
+    const { facilities } = JSON.parse(readFileSync('data/spaces.json', 'utf8')) as { facilities: Fac[] };
+    const norm = (t: string) => t.replace(/\s/g, '');
+    const byName = new Map<string, Fac[]>();
+    for (const f of facilities) byName.set(norm(f.name), [...(byName.get(norm(f.name)) ?? []), f]);
+    const HANGOUT = ['자유공간·놀이공간', '청소년카페·휴게라운지', '스터디·독서실·북카페'];
+    let matched = 0, ambiguous = 0, withHours = 0, openable = 0;
+    for (const c of centers) {
+      const cands = byName.get(norm(c.name)) ?? [];
+      // 같은 이름이 여러 곳이면 시군구(또는 전화번호)가 맞는 시설만 사용
+      const fac = cands.length === 1 ? cands[0] : cands.find((f) => f.address.includes(c.sigungu) || (c.phone && f.phone === c.phone));
+      if (cands.length > 1 && !fac) ambiguous++;
+      if (!fac || !fac.spaces.length) continue;
+      matched++;
+      c.spaces = [...fac.spaces].sort((a, b) => Number(HANGOUT.includes(b.kind)) - Number(HANGOUT.includes(a.kind)));
+      // 센터 운영시간: 여러 공간에 공통으로 적힌 시간만 사용 (대관 전용·특정 공간 시간은 제외)
+      if (!c.hours) {
+        const tally = new Map<string, number>();
+        let withHoursCount = 0;
+        for (const sp of c.spaces) {
+          if (!sp.hours) continue;
+          withHoursCount++;
+          if (!sp.hours.includes('대관')) tally.set(sp.hours, (tally.get(sp.hours) ?? 0) + 1);
+        }
+        const top = [...tally.entries()].sort((a, b) => b[1] - a[1])[0];
+        if (top && top[1] >= 2 && top[1] * 2 >= withHoursCount) { c.hours = top[0]; withHours++; if (parseHours(top[0])) openable++; }
+      }
+      // 공간 데이터에 근거가 있을 때만 기능 추가 (기존 기능은 유지)
+      const add = (f: Feature) => { if (!c.features.includes(f)) c.features.push(f); };
+      for (const sp of c.spaces) {
+        if (sp.kind === '청소년카페·휴게라운지') add('cafe');
+        if (sp.kind === '스터디·독서실·북카페') add('study');
+        if (sp.fee === '무료' && HANGOUT.includes(sp.kind)) add('free_space'); // 이용료가 '무료'로 적힌 휴식·자유 공간만
+      }
+    }
+    console.log(`공간 정보 연결: ${matched}곳 (이름 중복으로 못 고른 ${ambiguous}곳) · 운영시간 ${withHours}곳 (그중 '지금 운영 중' 판단 가능 ${openable}곳)`);
+  }
 
   writeFileSync('data/geocode-addresses.json', JSON.stringify(requested, null, 1));
   console.log(`좌표 출처: 네이버 ${geoStats.naver}곳, 그 외(OSM 등) ${geoStats.other}곳`);

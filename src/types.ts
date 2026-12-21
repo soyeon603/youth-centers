@@ -15,6 +15,20 @@ export type CenterType =
   | 'young_adult_space' // 청년공간
   | 'dream_center'; // 꿈드림센터(학교 밖 청소년)
 
+/** 센터 안의 이용 공간 한 곳 (한국청소년활동진흥원 청소년활동공간 데이터). 빈 항목은 시설이 적지 않은 값 */
+export type Space = {
+  name: string;
+  /** 공간유형 (예: 스터디·독서실·북카페, 청소년카페·휴게라운지) */
+  kind: string;
+  floor?: string;
+  target?: string;
+  /** 자유이용 / 사전예약·대관 / 회원제·등록제 / 프로그램 참여 시 */
+  mode?: string;
+  /** 무료 / 유료 / 일부유료 */
+  fee?: string;
+  hours?: string;
+};
+
 export type Center = {
   id: string;
   name: string;
@@ -27,6 +41,8 @@ export type Center = {
   phone?: string;
   homepage?: string;
   hours?: string;
+  /** 공간별 이용 안내 (있는 센터만) */
+  spaces?: Space[];
   /** 온라인 예약 페이지 (근거가 있는 센터만). 없으면 예약하기 버튼을 숨김 */
   reservationUrl?: string;
   /** 예약 링크 출처 (예: '공유누리', '센터 홈페이지') */

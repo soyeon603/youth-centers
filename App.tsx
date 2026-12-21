@@ -8,6 +8,7 @@ import { ListScreen } from './src/components/ListScreen';
 import { MapScreen } from './src/components/MapScreen';
 import { useCenters } from './src/data/useCenters';
 import { distanceKm, filterCenters } from './src/lib/filterCenters';
+import { openStatus } from './src/lib/openNow';
 import { sharedCenterIdFromUrl } from './src/lib/shareCenter';
 import { useFavorites } from './src/store/favorites';
 import { useFilters } from './src/store/filters';
@@ -20,6 +21,13 @@ export default function App() {
   const [selected, setSelected] = useState<Center | null>(null);
   const [detail, setDetail] = useState<Center | null>(null);
   const [favOnly, setFavOnly] = useState(false);
+  const [openOnly, setOpenOnly] = useState(false);
+  // '지금 열려 있음'은 1분마다 다시 계산
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNowMs(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
   const favIds = useFavorites((st) => st.ids);
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
 
@@ -48,7 +56,12 @@ export default function App() {
     [allCenters, age, features, types, sido, sigungu, nearKm, me],
   );
   // '♥ 저장한 곳'만 보기 (다른 필터와 함께 적용)
-  const filtered = useMemo(() => (favOnly ? matched.filter((c) => favIds.includes(c.id)) : matched), [matched, favOnly, favIds]);
+  const filtered = useMemo(() => {
+    let list = favOnly ? matched.filter((c) => favIds.includes(c.id)) : matched;
+    // 운영시간을 해석할 수 있고 지금 운영 중인 센터만 (알 수 없는 곳은 제외)
+    if (openOnly) list = list.filter((c) => openStatus(c.hours, new Date(nowMs)) === 'open');
+    return list;
+  }, [matched, favOnly, favIds, openOnly, nowMs]);
 
   // 공유 링크(?c=센터id)로 들어오면 그 센터 상세를 바로 열기
   const sharedId = useMemo(sharedCenterIdFromUrl, []);
@@ -97,10 +110,15 @@ export default function App() {
         </View>
       </View>
       {usingSampleData && <Text style={s.banner}>샘플 데이터입니다 (실데이터는 data:build 후 표시)</Text>}
-      <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} />
+      <FilterBar centers={allCenters} count={filtered.length} locState={locState} onLocate={locate} openOnly={openOnly} onToggleOpen={() => setOpenOnly((v) => !v)} />
       {age !== null && maxAgeInData > 0 && age > maxAgeInData && matched.length === 0 && (
         <Text style={s.hint}>
           만 {age}세가 이용할 수 있는 센터가 아직 없어요. 지금은 청소년시설·꿈드림센터(만 {maxAgeInData}세까지) 중심이고, 청년센터는 데이터를 추가하는 중이에요.
+        </Text>
+      )}
+      {openOnly && (
+        <Text style={s.hint}>
+          운영시간이 확인된 센터 중 지금 운영 중인 곳만 보여요. 운영시간을 모르는 센터는 빠져 있고, 공휴일·임시휴관은 반영되지 않아요.
         </Text>
       )}
       {favOnly && filtered.length === 0 && (
