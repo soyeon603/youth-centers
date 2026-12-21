@@ -37,7 +37,7 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
           >
             <Text style={s.reserveText}>예약하기</Text>
             <Text style={s.reserveSub}>
-              {center.reservationSource ? `${center.reservationSource} 예약 페이지로 이동` : '예약 페이지로 이동'}
+              {center.reservationSource ? `${center.reservationSource}에서 대관·예약 방법 확인` : '대관·예약 방법 확인'}
             </Text>
           </Pressable>
         )}

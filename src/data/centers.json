@@ -1157,7 +1157,9 @@
    "free_space",
    "study"
   ],
-  "source": "public"
+  "source": "public",
+  "reservationUrl": "https://cayf.or.kr/ccm/bbs/content.php?co_id=rental",
+  "reservationSource": "천안시청소년재단"
  },
  {
   "id": "c-dcd44b5e759b",
@@ -1176,7 +1178,9 @@
    "wifi",
    "charging"
   ],
-  "source": "public"
+  "source": "public",
+  "reservationUrl": "https://cayf.or.kr/youth/bbs/content.php?co_id=useinfo",
+  "reservationSource": "천안시청소년재단"
  },
  {
   "id": "c-a55c17096145",
@@ -1198,7 +1202,9 @@
    "free_space",
    "study"
   ],
-  "source": "public"
+  "source": "public",
+  "reservationUrl": "https://cayf.or.kr/cayouth/bbs/content.php?co_id=rental",
+  "reservationSource": "천안시청소년재단"
  },
  {
   "id": "c-0e6a56f95234",
@@ -1217,7 +1223,9 @@
    "wifi",
    "charging"
   ],
-  "source": "public"
+  "source": "public",
+  "reservationUrl": "https://cayf.or.kr/staryouth/bbs/content.php?co_id=useinfo",
+  "reservationSource": "천안시청소년재단"
  },
  {
   "id": "c-c2b9b80a1a8e",
