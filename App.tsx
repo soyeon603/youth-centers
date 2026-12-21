@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CenterDetail } from './src/components/CenterDetail';
+import { FeedbackModal } from './src/components/FeedbackModal';
 import { FilterBar } from './src/components/FilterBar';
 import { ListScreen } from './src/components/ListScreen';
 import { MapScreen } from './src/components/MapScreen';
@@ -21,6 +22,7 @@ export default function App() {
   const [selected, setSelected] = useState<Center | null>(null);
   const [detail, setDetail] = useState<Center | null>(null);
   const [favOnly, setFavOnly] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   // '지금 열려 있음'은 1분마다 다시 계산
   const [nowMs, setNowMs] = useState(() => Date.now());
@@ -94,9 +96,13 @@ export default function App() {
   return (
     <View style={s.root}>
       <StatusBar style="dark" />
+      <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       <View style={s.header}>
-        <Text style={s.title}>청소년·청년 센터</Text>
+        <Text style={s.title} numberOfLines={1}>청소년·청년 센터</Text>
         <View style={s.headerRight}>
+          <Pressable onPress={() => setFeedbackOpen(true)} style={s.mailBtn} accessibilityRole="button" accessibilityLabel="문의·수정 요청">
+            <Text style={s.mailText}>✉</Text>
+          </Pressable>
           <Pressable onPress={() => setFavOnly((v) => !v)} style={[s.favBtn, favOnly && s.favBtnOn]} accessibilityRole="button">
             <Text style={[s.favText, favOnly && s.favTextOn]}>{favOnly ? '♥' : '♡'} {favIds.length}</Text>
           </Pressable>
@@ -138,7 +144,9 @@ export default function App() {
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff' },
   header: { paddingTop: 54, paddingHorizontal: 14, paddingBottom: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 19, fontWeight: '800' },
+  title: { fontSize: 19, fontWeight: '800', flexShrink: 1 },
+  mailBtn: { width: 30, height: 30, borderRadius: 15, backgroundColor: '#f1f3f5', alignItems: 'center', justifyContent: 'center' },
+  mailText: { fontSize: 14, color: '#555' },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   favBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16, backgroundColor: '#f1f3f5' },
   favBtnOn: { backgroundColor: '#fff1f1' },

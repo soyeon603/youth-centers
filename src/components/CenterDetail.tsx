@@ -5,6 +5,7 @@ import { shareCenter } from '../lib/shareCenter';
 import { useFavorites } from '../store/favorites';
 import { naverAppRouteUrl, naverWebRouteUrl } from '../lib/naverLinks';
 import { CenterImage } from './CenterImage';
+import { FeedbackModal } from './FeedbackModal';
 import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
@@ -14,6 +15,7 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
   const toggleSaved = useFavorites((st) => st.toggle);
   const [toast, setToast] = useState('');
   const [allSpaces, setAllSpaces] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const status = openStatus(center.hours);
   const spaces = center.spaces ?? [];
   const shownSpaces = allSpaces ? spaces : spaces.slice(0, 6);
@@ -105,6 +107,10 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
           </Pressable>
         </View>
         {toast ? <Text style={s.toast}>{toast}</Text> : null}
+        <Pressable onPress={() => setReportOpen(true)} accessibilityRole="button">
+          <Text style={s.report}>정보가 달라요? 수정 요청 보내기</Text>
+        </Pressable>
+        <FeedbackModal visible={reportOpen} onClose={() => setReportOpen(false)} centerId={center.id} centerName={center.name} />
       </ScrollView>
     </View>
   );
@@ -143,6 +149,7 @@ const s = StyleSheet.create({
   actionOn: { borderColor: '#e5484d', backgroundColor: '#fff1f1' },
   actionText: { fontSize: 14, color: '#333', fontWeight: '600' },
   actionTextOn: { color: '#e5484d' },
+  report: { textAlign: 'center', fontSize: 12, color: '#888', textDecorationLine: 'underline', paddingVertical: 6 },
   toast: { textAlign: 'center', color: '#2f80ed', fontSize: 13 },
   imgWrap: { width: '100%', maxWidth: 640, alignSelf: 'center' },
   body: { padding: 18, gap: 12 },
