@@ -41,3 +41,5 @@ yarn-error.*
 /android
 .env
 data/sources.json
+.vercel
+.env*
