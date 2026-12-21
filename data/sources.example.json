@@ -1,0 +1,38 @@
+[
+  {
+    "name": "(예시) 청소년수련시설 — 실제 URL/필드는 data.go.kr 상세페이지에서 확인해 교체",
+    "url": "https://apis.data.go.kr/EXAMPLE/REPLACE_ME",
+    "type": "youth_center",
+    "itemsPath": "response.body.items",
+    "fields": {
+      "name": [
+        "fcltyNm",
+        "시설명"
+      ],
+      "address": [
+        "rdnmadr",
+        "lnmadr",
+        "소재지도로명주소"
+      ],
+      "lat": [
+        "latitude",
+        "위도"
+      ],
+      "lng": [
+        "longitude",
+        "경도"
+      ],
+      "phone": [
+        "phoneNumber",
+        "전화번호"
+      ],
+      "homepage": [
+        "homepageUrl",
+        "홈페이지주소"
+      ],
+      "hours": [
+        "operTime"
+      ]
+    }
+  }
+]

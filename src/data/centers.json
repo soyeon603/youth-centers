@@ -1,0 +1,109 @@
+[
+ {
+  "id": "youth_center-1",
+  "name": "천안시청소년복합커뮤니티센터",
+  "type": "youth_center",
+  "address": "충청남도 천안시 서북구 불당19로 82",
+  "sido": "충청남도",
+  "sigungu": "천안시",
+  "lat": 36.814893,
+  "lng": 127.1000705,
+  "phone": "041-557-0924",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [
+   "cafe",
+   "study"
+  ],
+  "source": "public"
+ },
+ {
+  "id": "youth_center-2",
+  "name": "천안시청소년수련관",
+  "type": "youth_center",
+  "address": "충청남도 천안시 동남구 중앙로 111",
+  "sido": "충청남도",
+  "sigungu": "천안시",
+  "lat": 36.8190787,
+  "lng": 127.14947,
+  "phone": "041-900-0777",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [],
+  "source": "public"
+ },
+ {
+  "id": "youth_center-3",
+  "name": "태조산청소년수련관",
+  "type": "youth_center",
+  "address": "충청남도 천안시 동남구 태조산길 261",
+  "sido": "충청남도",
+  "sigungu": "천안시",
+  "lat": 36.8222146,
+  "lng": 127.197357,
+  "phone": "041-566-0179",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [
+   "cafe",
+   "study"
+  ],
+  "source": "public"
+ },
+ {
+  "id": "youth_center-4",
+  "name": "성정청소년문화의집",
+  "type": "culture_house",
+  "address": "충청남도 천안시 서북구 서부1길 57",
+  "sido": "충청남도",
+  "sigungu": "천안시",
+  "lat": 36.8220898,
+  "lng": 127.1373974,
+  "phone": "041-592-8001",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [],
+  "source": "public"
+ },
+ {
+  "id": "youth_center-5",
+  "name": "천안시학교밖청소년지원센터",
+  "type": "dream_center",
+  "address": "충청남도 천안시 동남구 먹거리11길 45",
+  "sido": "충청남도",
+  "sigungu": "천안시",
+  "lat": 36.8181731,
+  "lng": 127.1554317,
+  "phone": "041-415-1318",
+  "homepage": "https://www.cayf.or.kr/cdream/",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [
+   "cafe",
+   "study"
+  ],
+  "source": "public"
+ },
+ {
+  "id": "dream_center-6",
+  "name": "충청남도학교밖청소년지원센터",
+  "type": "dream_center",
+  "address": "충청남도 천안시 서북구 두정로 181 (두정동) 3층(대연빌딩) 충청남도학교밖청소년지원센터",
+  "sido": "충청남도",
+  "sigungu": "천안시 서북구",
+  "lat": 36.8334012,
+  "lng": 127.1436725,
+  "phone": "041-554-1380",
+  "homepage": "https://cn.pass.or.kr/",
+  "ageMin": 9,
+  "ageMax": 24,
+  "ageIsDefault": true,
+  "features": [],
+  "source": "public"
+ }
+]

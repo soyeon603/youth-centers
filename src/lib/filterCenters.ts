@@ -1,0 +1,50 @@
+import type { Center, Feature } from '../types';
+
+export type Filters = {
+  /** 만 나이. null이면 나이 필터 없음 */
+  age: number | null;
+  /** 선택한 기능 (모두 가진 센터만, AND) */
+  features: Feature[];
+  sido: string | null;
+  sigungu: string | null;
+};
+
+export const EMPTY_FILTERS: Filters = {
+  age: null,
+  features: [],
+  sido: null,
+  sigungu: null,
+};
+
+export function filterCenters(centers: Center[], f: Filters): Center[] {
+  return centers.filter((c) => {
+    if (f.age !== null && (f.age < c.ageMin || f.age > c.ageMax)) return false;
+    if (f.features.length > 0 && !f.features.every((x) => c.features.includes(x))) return false;
+    if (f.sido && c.sido !== f.sido) return false;
+    if (f.sigungu && c.sigungu !== f.sigungu) return false;
+    return true;
+  });
+}
+
+/** 두 좌표 사이 거리(km), Haversine */
+export function distanceKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
+  const R = 6371;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(bLat - aLat);
+  const dLng = toRad(bLng - aLng);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+export function listSido(centers: Center[]): string[] {
+  return [...new Set(centers.map((c) => c.sido))].sort((a, b) => a.localeCompare(b, 'ko'));
+}
+
+export function listSigungu(centers: Center[], sido: string | null): string[] {
+  if (!sido) return [];
+  return [...new Set(centers.filter((c) => c.sido === sido).map((c) => c.sigungu))].sort((a, b) =>
+    a.localeCompare(b, 'ko'),
+  );
+}

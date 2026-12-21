@@ -1,0 +1,31 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center } from '../types';
+
+export function CenterCard({ center, distance, onPress }: { center: Center; distance?: number; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={s.card}>
+      <View style={s.top}>
+        <View style={[s.dot, { backgroundColor: TYPE_COLORS[center.type] }]} />
+        <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
+        {distance !== undefined && <Text style={s.dist}>{distance < 1 ? `${Math.round(distance * 1000)}m` : `${distance.toFixed(1)}km`}</Text>}
+      </View>
+      <Text style={s.name}>{center.name}</Text>
+      <Text style={s.addr} numberOfLines={1}>{center.address}</Text>
+      <Text style={s.meta}>
+        만 {center.ageMin}~{center.ageMax}세{center.ageIsDefault ? ' (확인 필요)' : ''} ·{' '}
+        {center.features.length ? center.features.map((f) => FEATURE_LABELS[f]).join(', ') : '기능 정보 없음'}
+      </Text>
+    </Pressable>
+  );
+}
+
+const s = StyleSheet.create({
+  card: { backgroundColor: '#fff', padding: 14, borderRadius: 12, gap: 3 },
+  top: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  type: { fontSize: 12, color: '#666', flex: 1 },
+  dist: { fontSize: 12, color: '#2f80ed', fontWeight: '600' },
+  name: { fontSize: 16, fontWeight: '700' },
+  addr: { fontSize: 13, color: '#555' },
+  meta: { fontSize: 12, color: '#777', marginTop: 2 },
+});

@@ -1,0 +1,58 @@
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
+
+export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
+  const route = () =>
+    Linking.openURL(
+      `nmap://route/public?dlat=${center.lat}&dlng=${center.lng}&dname=${encodeURIComponent(center.name)}&appname=com.example.youthcenters`,
+    ).catch(() => Linking.openURL(`https://map.naver.com/p/search/${encodeURIComponent(center.address)}`));
+
+  return (
+    <View style={s.root}>
+      <Pressable onPress={onBack} style={s.back}><Text style={s.backText}>‹ 뒤로</Text></Pressable>
+      <ScrollView contentContainerStyle={s.body}>
+        <Text style={s.type}>{TYPE_LABELS[center.type]}</Text>
+        <Text style={s.name}>{center.name}</Text>
+        <Row k="주소" v={center.address} />
+        <Row k="이용 연령" v={`만 ${center.ageMin}~${center.ageMax}세${center.ageIsDefault ? ' (유형 기준 · 시설에 확인 필요)' : ''}`} />
+        <Row k="운영시간" v={center.hours ?? '정보 없음'} />
+        <Row k="보유 기능" v={center.features.length ? center.features.map((f) => FEATURE_LABELS[f]).join(', ') : '정보 없음'} />
+        {center.phone && (
+          <Pressable onPress={() => Linking.openURL(`tel:${center.phone}`)}>
+            <Row k="전화" v={center.phone} link />
+          </Pressable>
+        )}
+        {center.homepage && (
+          <Pressable onPress={() => Linking.openURL(center.homepage!)}>
+            <Row k="홈페이지" v={center.homepage} link />
+          </Pressable>
+        )}
+        <Pressable style={s.btn} onPress={route}><Text style={s.btnText}>네이버 지도로 길찾기</Text></Pressable>
+      </ScrollView>
+    </View>
+  );
+}
+
+function Row({ k, v, link }: { k: string; v: string; link?: boolean }) {
+  return (
+    <View style={s.row}>
+      <Text style={s.k}>{k}</Text>
+      <Text style={[s.v, link && s.link]}>{v}</Text>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#fff' },
+  back: { padding: 14, paddingTop: 54 },
+  backText: { fontSize: 16, color: '#2f80ed' },
+  body: { padding: 18, gap: 12 },
+  type: { fontSize: 13, color: '#666' },
+  name: { fontSize: 22, fontWeight: '800', marginBottom: 6 },
+  row: { flexDirection: 'row', gap: 12 },
+  k: { width: 64, color: '#888', fontSize: 14 },
+  v: { flex: 1, fontSize: 14 },
+  link: { color: '#2f80ed' },
+  btn: { marginTop: 16, backgroundColor: '#03c75a', padding: 14, borderRadius: 10, alignItems: 'center' },
+  btnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
+});
