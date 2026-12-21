@@ -26,10 +26,21 @@ type Rsrc = { rsrcNo?: string; rsrcNm?: string; addr?: string; daddr?: string; l
 async function fetchAll(category: string): Promise<Rsrc[]> {
   const out: Rsrc[] = [];
   for (let page = 1; page < 500; page++) {
-    const url = `https://www.eshare.go.kr/eshare-openapi/rsrc/list/${category}/${KEY}?pageNo=${page}&numOfRows=100`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-    if (!res.ok) throw new Error(`공유누리 ${category} ${page}쪽: HTTP ${res.status}`);
-    const j = (await res.json()) as Record<string, unknown>;
+    // 공유누리 OPEN API 는 POST + JSON 본문으로 요청해야 함 (GET 은 "잘못된요청")
+    const url = `https://www.eshare.go.kr/eshare-openapi/rsrc/list/${category}/${KEY}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pageNo: page, numOfRows: 100 }),
+      signal: AbortSignal.timeout(30000),
+    });
+    const j = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok && typeof j.resultCode !== 'string') throw new Error(`공유누리 ${category} ${page}쪽: HTTP ${res.status}`);
+    if (typeof j.resultCode === 'string' && j.resultCode !== '00' && !/^(OK|SUCCESS|NORMAL)/i.test(j.resultCode)) {
+      // 예: INVALID AUTHORIZED(잘못된권한) = 이 분류에 대한 활용 승인이 없음
+      console.log(`공유누리 ${category}: ${j.resultCode} ${j.resultMsg ?? ''} — 건너뜀`);
+      break;
+    }
     // 응답 구조가 문서에 예시로만 있어 흔한 위치를 차례로 찾음
     const body = (j.response as Record<string, unknown> | undefined)?.body ?? j.body ?? j;
     const raw = (body as Record<string, unknown>).items ?? (body as Record<string, unknown>).data ?? body;

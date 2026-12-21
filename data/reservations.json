@@ -1,6 +1,18 @@
 {
-  "천안시청소년복합커뮤니티센터": { "url": "https://cayf.or.kr/ccm/bbs/content.php?co_id=rental", "source": "천안시청소년재단" },
-  "천안시청소년수련관": { "url": "https://cayf.or.kr/youth/bbs/content.php?co_id=useinfo", "source": "천안시청소년재단" },
-  "태조산청소년수련관": { "url": "https://cayf.or.kr/cayouth/bbs/content.php?co_id=rental", "source": "천안시청소년재단" },
-  "성정청소년문화의집": { "url": "https://cayf.or.kr/staryouth/bbs/content.php?co_id=useinfo", "source": "천안시청소년재단" }
+  "천안시청소년복합커뮤니티센터": {
+    "url": "https://cayf.or.kr/ccm/bbs/content.php?co_id=rental",
+    "source": "천안시청소년재단"
+  },
+  "천안시청소년수련관": {
+    "url": "https://cayf.or.kr/youth/bbs/content.php?co_id=useinfo",
+    "source": "천안시청소년재단"
+  },
+  "태조산청소년수련관": {
+    "url": "https://cayf.or.kr/cayouth/bbs/content.php?co_id=rental",
+    "source": "천안시청소년재단"
+  },
+  "성정청소년문화의집": {
+    "url": "https://cayf.or.kr/staryouth/bbs/content.php?co_id=useinfo",
+    "source": "천안시청소년재단"
+  }
 }
