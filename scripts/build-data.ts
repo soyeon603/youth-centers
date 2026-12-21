@@ -11,6 +11,7 @@
  * 데이터셋 엔드포인트와 필드명은 data/sources.json 에서 설정합니다.
  * data.go.kr에서 활용신청한 API의 "요청 URL"과 응답 필드명을 확인해 채우세요.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { DEFAULT_AGE, type Center, type CenterType, type Feature } from '../src/types';
 
@@ -26,6 +27,8 @@ type Source = {
   pageSize?: number;
   /** 'odcloud' = api.odcloud.kr (page/perPage, data[]) */
   format?: 'standard' | 'odcloud';
+  /** 이 정규식에 이름이 맞는 시설은 제외 (예: 숙박·캠핑 시설) */
+  excludeNamePattern?: string;
   /** true면 address 후보 필드를 모두 이어 붙임(주소1+주소2) */
   joinAddress?: boolean;
 };
@@ -90,6 +93,7 @@ async function geocodeNaver(address: string): Promise<{ lat: number; lng: number
   if (!id || !secret) return null;
   const r = await fetch(`https://maps.apigw.ntruss.com/map-geocode/v2/geocode?query=${encodeURIComponent(address)}`, {
     headers: { 'x-ncp-apigw-api-key-id': id, 'x-ncp-apigw-api-key': secret },
+    signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) return null;
   const j = (await r.json()) as { addresses?: { y: string; x: string }[] };
@@ -99,15 +103,27 @@ async function geocodeNaver(address: string): Promise<{ lat: number; lng: number
 
 /** 무료 대체: OpenStreetMap Nominatim (도로 단위 정확도, 초당 1회 제한). 건물 위치와 수십~수백 m 차이 가능 */
 async function geocodeOsm(address: string): Promise<{ lat: number; lng: number } | null> {
-  // 상세주소(층·건물명 등 괄호/뒤쪽)를 덜어낸 후보를 차례로 시도
+  // 정확한 것부터 넓혀 가며 시도: 건물번호까지 → 전체 → 도로(번호 제외) → 괄호 속 동 이름
+  // (도로/동 단위로 찾은 위치는 건물과 오차가 더 클 수 있음)
   const clean = address.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
-  const m = clean.match(/^(.*?\S+(?:로|길)\s?\d+(?:-\d+)?)/);
-  for (const q of [...new Set([m?.[1], clean].filter(Boolean) as string[])]) {
+  const withNo = clean.match(/^(.*?\S+(?:로|길)\s?\d+(?:-\d+)?)/)?.[1];
+  const roadOnly = clean.match(/^(.*?\S+(?:로|길))(?=\s?\d)/)?.[1];
+  const dong = address.match(/\(([^,)]*?(?:동|읍|면|리))[,)]/)?.[1];
+  const head = clean.split(' ').slice(0, 2).join(' ');
+  const OLD: Record<string, string> = { 강원특별자치도: '강원도', 전북특별자치도: '전라북도', 제주특별자치도: '제주도' };
+  const legacy = (q?: string) => q && Object.entries(OLD).reduce((acc, [a, b]) => acc.replace(a, b), q);
+  const candidates = [withNo, clean, roadOnly, legacy(withNo), legacy(roadOnly), dong ? `${head} ${dong}` : undefined];
+  for (const q of [...new Set(candidates.filter(Boolean) as string[])]) {
     await sleep(1100);
-    const r = await fetch(
+    let r: Response;
+    try {
+      r = await fetch(
       `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=kr&q=${encodeURIComponent(q)}`,
-      { headers: { 'User-Agent': 'youth-centers-dev/0.1' } },
+      { headers: { 'User-Agent': 'youth-centers-dev/0.1' }, signal: AbortSignal.timeout(15000) },
     );
+    } catch {
+      continue; // 시간 초과 등 → 다음 후보
+    }
     if (!r.ok) continue;
     const j = (await r.json()) as { lat: string; lon: string }[];
     if (j[0]) return { lat: Number(j[0].lat), lng: Number(j[0].lon) };
@@ -117,9 +133,15 @@ async function geocodeOsm(address: string): Promise<{ lat: number; lng: number }
 
 async function geocode(address: string): Promise<{ lat: number; lng: number } | null> {
   if (address in cache) return cache[address];
-  const g = (await geocodeNaver(address)) ?? (await geocodeOsm(address));
-  cache[address] = g;
-  return g;
+  try {
+    const g = (await geocodeNaver(address)) ?? (await geocodeOsm(address));
+    cache[address] = g;
+    return g;
+  } catch (e) {
+    // 시간 초과·네트워크 오류: 이번엔 건너뛰고 캐시에 남기지 않아 다음 실행 때 다시 시도
+    console.warn(`  지오코딩 실패(다음에 재시도): ${address} — ${(e as Error).name}`);
+    return null;
+  }
 }
 
 async function fetchOdcloud(src: Source): Promise<Record<string, unknown>[]> {
@@ -130,7 +152,7 @@ async function fetchOdcloud(src: Source): Promise<Record<string, unknown>[]> {
     u.searchParams.set('serviceKey', KEY!);
     u.searchParams.set('page', String(page));
     u.searchParams.set('perPage', String(size));
-    const res = await fetch(u);
+    const res = await fetch(u, { signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`${src.name}: HTTP ${res.status}`);
     const json = (await res.json()) as { data?: Record<string, unknown>[] };
     const items = json.data ?? [];
@@ -151,7 +173,7 @@ async function fetchAll(src: Source): Promise<Record<string, unknown>[]> {
     u.searchParams.set('numOfRows', String(size));
     u.searchParams.set('type', 'json');
     for (const [k, v] of Object.entries(src.params ?? {})) u.searchParams.set(k, v);
-    const res = await fetch(u);
+    const res = await fetch(u, { signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`${src.name}: HTTP ${res.status}`);
     const json = await res.json();
     const raw = get(json, src.itemsPath);
@@ -176,7 +198,7 @@ async function main() {
 
   const seen = new Map<string, Center>();
   const centers: Center[] = [];
-  const stats = { raw: 0, noCoord: 0, dup: 0, geocoded: 0 };
+  const stats = { raw: 0, noCoord: 0, dup: 0, geocoded: 0, excluded: 0 };
 
   for (const src of sources) {
     const rows = await fetchAll(src);
@@ -190,6 +212,7 @@ async function main() {
         ? addrParts.reduce((acc, part) => (acc.includes(part) ? acc : `${acc} ${part}`.trim()), '')
         : pick(row, src.fields.address);
       if (!name || !address) continue;
+      if (src.excludeNamePattern && new RegExp(src.excludeNamePattern).test(name)) { stats.excluded++; continue; }
       const split0 = splitAddress(address);
       const sido0 = pick(row, src.fields.sido) ?? split0.sido;
       const sigungu0 = pick(row, src.fields.sigungu) ?? split0.sigungu;
@@ -211,9 +234,14 @@ async function main() {
         if (!g) { stats.noCoord++; continue; }
         ({ lat, lng } = g);
         stats.geocoded++;
+        if (stats.geocoded % 10 === 0) {
+          console.log(`  지오코딩 ${stats.geocoded}건 진행…`);
+          writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 1));
+        }
       }
 
-      const id = `${src.type}-${centers.length + 1}`;
+      // 다시 수집해도 같은 센터는 같은 ID (이름·시도·시군구 기반)
+      const id = `c-${createHash('sha1').update(`${name}|${sido0}|${sigungu0.split(' ')[0]}`).digest('hex').slice(0, 12)}`;
       const [dMin, dMax] = DEFAULT_AGE[inferType(name, src.type)];
       const pMin = Number(pick(row, src.fields.ageMin)), pMax = Number(pick(row, src.fields.ageMax));
       const hasAge = Number.isFinite(pMin) && Number.isFinite(pMax) && pMax > 0;
@@ -241,7 +269,7 @@ async function main() {
 
   writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 1));
   writeFileSync('src/data/centers.json', JSON.stringify(centers, null, 1));
-  console.log(`\n완료: ${centers.length}곳 저장 (원본 ${stats.raw}, 중복 ${stats.dup}, 지오코딩 ${stats.geocoded}, 좌표 누락 제외 ${stats.noCoord})`);
+  console.log(`\n완료: ${centers.length}곳 저장 (원본 ${stats.raw}, 숙박 등 제외 ${stats.excluded}, 중복 ${stats.dup}, 지오코딩 ${stats.geocoded}, 좌표 누락 제외 ${stats.noCoord})`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

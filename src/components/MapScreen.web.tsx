@@ -10,7 +10,8 @@ import { TYPE_COLORS, type Center } from '../types';
  * 필요: 네이버 클라우드 콘솔 > Application > Web 서비스 URL 에 배포 주소(예: https://xxx.vercel.app) 등록
  */
 const CLIENT_ID = process.env.EXPO_PUBLIC_NAVER_MAP_CLIENT_ID ?? '';
-const START = { lat: 36.8151, lng: 127.1139, zoom: 12 };
+/** 시작 위치: 한반도 전체 (데이터를 받으면 결과 범위로 맞춤) */
+const START = { lat: 36.3, lng: 127.8, zoom: 7 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Naver = any;
@@ -39,6 +40,14 @@ function loadNaver(onAuthFail: () => void): Promise<Naver> {
     });
   }
   return scriptPromise;
+}
+
+function markerIcon(naver: Naver, color: string, on: boolean) {
+  const size = on ? 26 : 16;
+  return {
+    content: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${color};border:${on ? 3 : 2}px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer"></div>`,
+    anchor: new naver.maps.Point(size / 2, size / 2),
+  };
 }
 
 type Props = {
@@ -77,28 +86,27 @@ export function MapScreen({ centers, selected, onSelect, onOpen }: Props) {
     };
   }, []);
 
-  // 마커 그리기 + 필터 결과가 바뀌면 화면 맞추기
+  // 마커 그리기 + 필터 결과가 바뀌면 화면 맞추기 (centers 가 바뀔 때만 전체 다시 그림)
+  const markerById = useRef(new Map<string, Naver>());
   const lastFitKey = useRef('');
   useEffect(() => {
     const naver = window.naver;
     if (!ready || !naver) return;
     markers.current.forEach((m) => m.setMap(null));
+    markerById.current.clear();
     markers.current = centers.map((c) => {
-      const on = c.id === selected?.id;
-      const size = on ? 26 : 18;
       const m = new naver.maps.Marker({
         position: new naver.maps.LatLng(c.lat, c.lng),
         map: map.current,
         title: c.name,
-        zIndex: on ? 10 : 1,
-        icon: {
-          content: `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${TYPE_COLORS[c.type]};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer"></div>`,
-          anchor: new naver.maps.Point(size / 2, size / 2),
-        },
+        zIndex: 1,
+        icon: markerIcon(naver, TYPE_COLORS[c.type], false),
       });
       naver.maps.Event.addListener(m, 'click', () => onSelectRef.current(c));
+      markerById.current.set(c.id, m);
       return m;
     });
+    selectedMarker.current = null;
 
     const fitKey = centers.map((c) => c.id).join(',');
     if (fitKey !== lastFitKey.current && centers.length) {
@@ -110,6 +118,29 @@ export function MapScreen({ centers, selected, onSelect, onOpen }: Props) {
         const b = new naver.maps.LatLngBounds();
         centers.forEach((c) => b.extend(new naver.maps.LatLng(c.lat, c.lng)));
         map.current.fitBounds(b, { top: 50, right: 50, bottom: 160, left: 50 });
+      }
+    }
+  }, [ready, centers]);
+
+  // 선택 강조: 이전/현재 선택 마커 2개만 바꿈 (마커가 수백 개여도 가볍게)
+  const selectedMarker = useRef<{ id: string; color: string } | null>(null);
+  useEffect(() => {
+    const naver = window.naver;
+    if (!ready || !naver) return;
+    const prev = selectedMarker.current;
+    if (prev) {
+      const m = markerById.current.get(prev.id);
+      m?.setIcon(markerIcon(naver, prev.color, false));
+      m?.setZIndex(1);
+    }
+    selectedMarker.current = null;
+    if (selected) {
+      const m = markerById.current.get(selected.id);
+      if (m) {
+        const color = TYPE_COLORS[selected.type];
+        m.setIcon(markerIcon(naver, color, true));
+        m.setZIndex(10);
+        selectedMarker.current = { id: selected.id, color };
       }
     }
   }, [ready, centers, selected]);

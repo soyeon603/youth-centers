@@ -21,8 +21,8 @@ import { TYPE_COLORS, type Center } from '../types';
 // Client ID 는 .env 의 EXPO_PUBLIC_NAVER_MAP_CLIENT_ID 에서 읽습니다 (여기서 값을 대입하면 오류)
 const CLIENT_ID = process.env.EXPO_PUBLIC_NAVER_MAP_CLIENT_ID ?? '';
 const BASE_URL = 'http://localhost';
-/** 시작 위치: 천안시청 부근 */
-const START = { lat: 36.8151, lng: 127.1139, zoom: 12 };
+/** 시작 위치: 한반도 전체 (데이터를 받으면 결과 범위로 맞춤) */
+const START = { lat: 36.3, lng: 127.8, zoom: 7 };
 
 const HTML = `<!doctype html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -35,23 +35,27 @@ window.navermap_authFailure=function(){post({t:'authFailure'})};
   onerror="post({t:'loadError'})"></script>
 </head><body><div id="map"></div><script>
 var map=new naver.maps.Map('map',{center:new naver.maps.LatLng(${START.lat},${START.lng}),zoom:${START.zoom}});
-var markers=[],data=[],selectedId=null;
-function icon(color,on){var s=on?26:18;return{content:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+color+';border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></div>',anchor:new naver.maps.Point(s/2,s/2)}}
-function render(fit){
-  markers.forEach(function(m){m.setMap(null)});markers=[];
+var markers={},data=[],selectedId=null;
+function icon(color,on){var s=on?26:16;return{content:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+color+';border:'+(on?3:2)+'px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)"></div>',anchor:new naver.maps.Point(s/2,s/2)}}
+function render(){
+  Object.keys(markers).forEach(function(id){markers[id].m.setMap(null)});markers={};
   data.forEach(function(c){
     var m=new naver.maps.Marker({position:new naver.maps.LatLng(c.lat,c.lng),map:map,icon:icon(c.color,c.id===selectedId),title:c.name,zIndex:c.id===selectedId?10:1});
     naver.maps.Event.addListener(m,'click',function(){post({t:'select',id:c.id})});
-    markers.push(m);
+    markers[c.id]={m:m,color:c.color};
   });
-  if(fit&&data.length){
+  if(data.length){
     if(data.length===1){map.setCenter(new naver.maps.LatLng(data[0].lat,data[0].lng));map.setZoom(15);}
     else{var b=new naver.maps.LatLngBounds();data.forEach(function(c){b.extend(new naver.maps.LatLng(c.lat,c.lng))});
       map.fitBounds(b,{top:50,right:50,bottom:160,left:50});}
   }
 }
-window.setData=function(d,sel){data=d;selectedId=sel;render(true)};
-window.setSelected=function(sel){selectedId=sel;render(false)};
+window.setData=function(d,sel){data=d;selectedId=sel;render()};
+// 선택 강조는 이전/현재 마커 2개만 바꿈
+window.setSelected=function(sel){
+  var p=markers[selectedId];if(p){p.m.setIcon(icon(p.color,false));p.m.setZIndex(1);}
+  selectedId=sel;var n=markers[sel];if(n){n.m.setIcon(icon(n.color,true));n.m.setZIndex(10);}
+};
 naver.maps.Event.addListener(map,'click',function(){post({t:'select',id:null})});
 post({t:'ready'});
 </script></body></html>`;
