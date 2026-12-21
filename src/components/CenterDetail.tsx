@@ -1,12 +1,16 @@
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { naverAppRouteUrl, naverWebRouteUrl } from '../lib/naverLinks';
 import { CenterImage } from './CenterImage';
 import { FEATURE_LABELS, TYPE_LABELS, type Center } from '../types';
 
 export function CenterDetail({ center, onBack }: { center: Center; onBack: () => void }) {
-  const route = () =>
-    Linking.openURL(
-      `nmap://route/public?dlat=${center.lat}&dlng=${center.lng}&dname=${encodeURIComponent(center.name)}&appname=com.example.youthcenters`,
-    ).catch(() => Linking.openURL(`https://map.naver.com/p/search/${encodeURIComponent(center.address)}`));
+  const route = () => {
+    const web = naverWebRouteUrl(center);
+    // 웹: nmap:// 은 브라우저가 열 수 없어 "잘못된 주소"가 됨 → 네이버 지도 웹 길찾기로 바로 이동
+    if (Platform.OS === 'web') return Linking.openURL(web);
+    // 앱: 네이버 지도 앱이 있으면 앱으로, 없으면(열기 실패) 웹 길찾기로
+    return Linking.openURL(naverAppRouteUrl(center)).catch(() => Linking.openURL(web));
+  };
 
   return (
     <View style={s.root}>

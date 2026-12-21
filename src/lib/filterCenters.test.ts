@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Center } from '../types';
 import { isQuickActive, QUICK_FILTERS } from './quickFilters';
+import { naverAppRouteUrl, naverWebRouteUrl } from './naverLinks';
 import { EMPTY_FILTERS, distanceKm, filterCenters, listSigungu, listSido, listTypes } from './filterCenters';
 
 const base = {
@@ -102,5 +103,16 @@ describe('helpers', () => {
     // 서울시청 ~ 부산시청 약 325km
     expect(distanceKm(37.5665, 126.978, 35.1796, 129.0756)).toBeGreaterThan(300);
     expect(distanceKm(37.5665, 126.978, 35.1796, 129.0756)).toBeLessThan(350);
+  });
+
+  it('길찾기 링크: 웹은 https 네이버 지도, 앱은 nmap', () => {
+    const c = { lat: 36.8133, lng: 127.1442, name: '천안 센터 & 1' };
+    const web = new URL(naverWebRouteUrl(c));
+    expect(web.protocol).toBe('https:');
+    expect(web.hostname).toBe('map.naver.com');
+    expect(web.searchParams.get('elat')).toBe('36.8133');
+    expect(web.searchParams.get('elng')).toBe('127.1442');
+    expect(web.searchParams.get('etext')).toBe('천안 센터 & 1');
+    expect(naverAppRouteUrl(c)).toMatch(/^nmap:\/\/route\/public\?dlat=36\.8133&dlng=127\.1442&dname=/);
   });
 });
