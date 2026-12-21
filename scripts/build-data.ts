@@ -219,7 +219,8 @@ async function main() {
       const hasAge = Number.isFinite(pMin) && Number.isFinite(pMax) && pMax > 0;
       const split = splitAddress(address);
       const sido = pick(row, src.fields.sido) ?? split.sido;
-      const sigungu = pick(row, src.fields.sigungu) ?? split.sigungu;
+      // 데이터셋마다 '천안시' / '천안시 서북구' 처럼 다르게 적으므로 시·군·구 첫 단위로 통일
+      const sigungu = (pick(row, src.fields.sigungu) ?? split.sigungu).split(' ')[0];
       const type = inferType(name, src.type);
       const base: Center = {
         id, name, type, address, sido, sigungu, lat, lng,
