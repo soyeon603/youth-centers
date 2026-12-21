@@ -6,6 +6,7 @@ import { CenterDetail } from './src/components/CenterDetail';
 import { FeedbackModal } from './src/components/FeedbackModal';
 import { FilterBar } from './src/components/FilterBar';
 import { GuideModal } from './src/components/GuideModal';
+import { GuideTour } from './src/components/GuideTour';
 import { ListScreen } from './src/components/ListScreen';
 import { MapScreen } from './src/components/MapScreen';
 import { useCenters } from './src/data/useCenters';
@@ -31,9 +32,17 @@ export default function App() {
   const guideReady = useGuide((st) => st.hydrated);
   const markGuideSeen = useGuide((st) => st.markSeen);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [tourStep, setTourStep] = useState(0);
+  const openGuide = useCallback(() => {
+    setTourStep(0);
+    setFilterOpen(false);
+    setGuideOpen(true);
+  }, []);
+  const [filterOpen, setFilterOpen] = useState(false); // 필터 접기/펼치기(사용 안내 투어에서도 열고 닫음)
   useEffect(() => {
-    if (guideReady && !guideSeen) setGuideOpen(true);
-  }, [guideReady, guideSeen]);
+    // 공유 링크로 들어온 사람에게는 처음부터 안내를 띄우지 않음
+    if (guideReady && !guideSeen && !sharedCenterIdFromUrl()) openGuide();
+  }, [guideReady, guideSeen, openGuide]);
   const closeGuide = () => {
     setGuideOpen(false);
     markGuideSeen();
@@ -112,7 +121,33 @@ export default function App() {
     if (selected && !filtered.some((c) => c.id === selected.id)) setSelected(null);
   }, [filtered, selected]);
 
-  if (detail) return <CenterDetail center={detail} onBack={() => setDetail(null)} />;
+  // 사용 안내: 웹은 실제 화면을 가리키는 투어, 앱은 기존 팝업
+  const demoCenter = allCenters.find((c) => c.reservationUrl) ?? null;
+  const guideNode =
+    Platform.OS === 'web' ? (
+      <GuideTour
+        visible={guideOpen}
+        onClose={closeGuide}
+        step={tourStep}
+        setStep={setTourStep}
+        filterOpen={filterOpen}
+        setFilterOpen={setFilterOpen}
+        hasDemo={!!demoCenter}
+        showDemo={() => demoCenter && setDetail(demoCenter)}
+        hideDemo={() => setDetail(null)}
+      />
+    ) : (
+      <GuideModal visible={guideOpen} onClose={closeGuide} />
+    );
+
+  if (detail) {
+    return (
+      <View style={{ flex: 1 }}>
+        <CenterDetail center={detail} onBack={() => setDetail(null)} />
+        {guideNode}
+      </View>
+    );
+  }
 
   const brand = (
     <View style={s.brand}>
@@ -141,7 +176,7 @@ export default function App() {
   );
   const actions = (
     <View style={s.actions}>
-      <Pressable onPress={() => setGuideOpen(true)} style={s.navBtn} accessibilityRole="button" accessibilityLabel="사용법 보기">
+      <Pressable onPress={openGuide} style={s.navBtn} accessibilityRole="button" accessibilityLabel="사용법 보기">
         <Text style={s.navText}>사용법</Text>
       </Pressable>
       <Pressable onPress={() => setFeedbackOpen(true)} style={s.navBtn} accessibilityRole="button" accessibilityLabel="문의·수정 요청">
@@ -181,6 +216,8 @@ export default function App() {
   const filterBar = (
     <FilterBar
       wrap={wide}
+      open={filterOpen}
+      onOpenChange={setFilterOpen}
       centers={allCenters}
       count={filtered.length}
       locState={locState}
@@ -194,7 +231,7 @@ export default function App() {
     <View style={s.root}>
       <StatusBar style="dark" />
       <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-      <GuideModal visible={guideOpen} onClose={closeGuide} />
+      {guideNode}
       {wide ? (
         <View style={[s.topBar, s.topBarWide]}>
           {brand}

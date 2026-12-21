@@ -65,6 +65,7 @@ export function CenterDetail({ center, onBack }: { center: Center; onBack: () =>
         )}
         {center.reservationUrl && (
           <Pressable
+            id="guide-reserve"
             style={s.reserve}
             accessibilityRole="link"
             onPress={() => Linking.openURL(center.reservationUrl!)}

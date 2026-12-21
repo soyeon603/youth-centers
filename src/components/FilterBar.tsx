@@ -34,8 +34,8 @@ function ChipRow({ wrap, children }: { wrap?: boolean; children: React.ReactNode
 type LocState = 'idle' | 'locating' | 'denied' | 'ok';
 
 export function FilterBar({
-  centers, count, locState, onLocate, openOnly, onToggleOpen, wrap,
-}: { wrap?: boolean; centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
+  centers, count, locState, onLocate, openOnly, onToggleOpen, wrap, open: openProp, onOpenChange,
+}: { wrap?: boolean; open?: boolean; onOpenChange?: (v: boolean) => void; centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
   const filters = useFilters();
   const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, applyQuick, reset } = filters;
   const pickQuick = (q: QuickFilter) => {
@@ -46,7 +46,14 @@ export function FilterBar({
   const typeOptions = listTypes(centers);
   const [regionOpen, setRegionOpen] = useState(false);
   // 상세 필터는 기본으로 접어 두고, 요약 줄을 눌러 펼침
-  const [open, setOpen] = useState(false);
+  // 바깥(사용 안내 투어)에서 열고 닫을 수 있게, open/onOpenChange를 주면 그쪽 상태를 따라요
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (u: boolean | ((v: boolean) => boolean)) => {
+    const next = typeof u === 'function' ? u(open) : u;
+    if (onOpenChange) onOpenChange(next);
+    else setOpenState(next);
+  };
   const regionLabel = sido ? (sigungu ? `${sido} ${sigungu}` : sido) : '전체 지역';
   const hasFilter = age !== null || features.length > 0 || types.length > 0 || !!sido || nearKm !== null;
   const summary = [
@@ -86,6 +93,7 @@ export function FilterBar({
 
       <View style={s.bar}>
         <Pressable
+          id="guide-filter-toggle"
           style={s.toggle}
           onPress={() => setOpen((v) => !v)}
           accessibilityRole="button"
@@ -111,7 +119,7 @@ export function FilterBar({
       )}
 
       {open && (
-      <View>
+      <View id="guide-filter-body">
       {nearKm !== null && (
         <View style={s.nearRow}>
           <Text style={s.nearLabel}>

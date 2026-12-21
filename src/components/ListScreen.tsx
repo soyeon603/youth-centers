@@ -12,7 +12,11 @@ export function ListScreen({
       data={centers}
       keyExtractor={(c) => c.id}
       ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
-      renderItem={({ item }) => <CenterCard center={item} distance={distances[item.id]} onPress={() => onOpen(item)} />}
+      renderItem={({ item, index }) => (
+        <View id={index === 0 ? 'guide-first-card' : undefined}>
+          <CenterCard center={item} distance={distances[item.id]} onPress={() => onOpen(item)} />
+        </View>
+      )}
       ListEmptyComponent={<Text style={s.empty}>조건에 맞는 센터가 없어요.</Text>}
     />
   );
