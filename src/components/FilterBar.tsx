@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { listSido, listSigungu, listTypes } from '../lib/filterCenters';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { listTypes } from '../lib/filterCenters';
 import { isQuickActive, NEAR_OPTIONS, QUICK_FILTERS, type QuickFilter } from '../lib/quickFilters';
+import { RegionPicker } from './RegionPicker';
 import { useFilters } from '../store/filters';
 import { AGE_PRESETS, FEATURE_LABELS, TYPE_COLORS, TYPE_LABELS, type Center, type Feature } from '../types';
 
@@ -118,6 +119,21 @@ export function FilterBar({
 
       {open && (
       <View id="guide-filter-body">
+      <View style={[s.region, !!sido && s.regionOn]}>
+        <Pressable style={s.regionMain} onPress={() => setRegionOpen(true)} accessibilityRole="button" accessibilityLabel={`지역 선택, 지금은 ${regionLabel}`}>
+          <Text style={s.regionIcon}>📍</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={s.regionLabel}>지역</Text>
+            <Text style={[s.regionText, !!sido && s.regionTextOn]} numberOfLines={1}>{sido ? regionLabel : '시/도 · 시/군/구 선택하기'}</Text>
+          </View>
+          <Text style={s.regionGo}>{sido ? '변경' : '선택'} ▾</Text>
+        </Pressable>
+        {!!sido && (
+          <Pressable onPress={() => setRegion(null)} style={s.regionClear} accessibilityRole="button" accessibilityLabel="지역 해제">
+            <Text style={s.regionClearText}>✕</Text>
+          </Pressable>
+        )}
+      </View>
       {nearKm !== null && (
         <View style={s.nearRow}>
           <Text style={s.nearLabel}>
@@ -143,9 +159,6 @@ export function FilterBar({
         <Text style={s.age}>{age === null ? '전체' : `${age}세`}</Text>
         <Pressable accessibilityLabel="나이 늘리기" style={s.step} onPress={() => setAge(Math.min(39, (age ?? 18) + 1))}>
           <Text style={s.stepText}>＋</Text>
-        </Pressable>
-        <Pressable style={s.region} onPress={() => setRegionOpen(true)}>
-          <Text style={s.regionText} numberOfLines={1}>📍 {regionLabel}</Text>
         </Pressable>
       </View>
 
@@ -175,34 +188,14 @@ export function FilterBar({
       </View>
       )}
 
-      <Modal visible={regionOpen} animationType="slide" transparent onRequestClose={() => setRegionOpen(false)}>
-        <View style={s.modalBg}>
-          <View style={s.modal}>
-            <Text style={s.modalTitle}>지역 선택</Text>
-            <ScrollView>
-              <Pressable style={s.opt} onPress={() => { setRegion(null); setRegionOpen(false); }}>
-                <Text style={s.optText}>전체 지역</Text>
-              </Pressable>
-              {listSido(centers).map((d) => (
-                <View key={d}>
-                  <Pressable style={s.opt} onPress={() => { setRegion(d); if (listSigungu(centers, d).length === 0) setRegionOpen(false); }}>
-                    <Text style={[s.optText, sido === d && s.optOn]}>{d}</Text>
-                  </Pressable>
-                  {sido === d &&
-                    listSigungu(centers, d).map((g) => (
-                      <Pressable key={g} style={[s.opt, s.sub]} onPress={() => { setRegion(d, g); setRegionOpen(false); }}>
-                        <Text style={[s.optText, sigungu === g && s.optOn]}>{g}</Text>
-                      </Pressable>
-                    ))}
-                </View>
-              ))}
-            </ScrollView>
-            <Pressable style={s.close} onPress={() => setRegionOpen(false)}>
-              <Text style={s.closeText}>닫기</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
+      <RegionPicker
+        visible={regionOpen}
+        onClose={() => setRegionOpen(false)}
+        centers={centers}
+        sido={sido}
+        sigungu={sigungu}
+        onPick={setRegion}
+      />
     </View>
   );
 }
@@ -214,8 +207,16 @@ const s = StyleSheet.create({
   step: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#f1f3f5', alignItems: 'center', justifyContent: 'center' },
   stepText: { fontSize: 18, fontWeight: '600' },
   age: { minWidth: 44, textAlign: 'center', fontSize: 16, fontWeight: '700' },
-  region: { flex: 1, alignItems: 'flex-end' },
-  regionText: { fontSize: 13, color: '#2f80ed', fontWeight: '600' },
+  region: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 12, marginTop: 4, marginBottom: 10, borderWidth: 1.5, borderColor: '#2f80ed', borderRadius: 12, backgroundColor: '#fff' },
+  regionOn: { backgroundColor: '#eef4ff' },
+  regionMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10 },
+  regionIcon: { fontSize: 18 },
+  regionLabel: { fontSize: 11, color: '#6b727b' },
+  regionText: { fontSize: 15, color: '#1b1f24', fontWeight: '600' },
+  regionTextOn: { color: '#1f5fbf', fontWeight: '800' },
+  regionGo: { fontSize: 13, color: '#2f80ed', fontWeight: '700' },
+  regionClear: { paddingHorizontal: 14, paddingVertical: 14, borderLeftWidth: 1, borderLeftColor: '#cfe0ff' },
+  regionClearText: { fontSize: 14, color: '#4a5563' },
   chips: { paddingHorizontal: 12, paddingVertical: 4, gap: 6 },
   chipsWrap: { flexDirection: 'row', flexWrap: 'wrap' },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: '#f1f3f5' },
@@ -245,13 +246,4 @@ const s = StyleSheet.create({
   footer: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 2 },
   count: { fontSize: 12, color: '#666' },
   reset: { fontSize: 12, color: '#eb5757' },
-  modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
-  modal: { backgroundColor: '#fff', maxHeight: '75%', borderTopLeftRadius: 16, borderTopRightRadius: 16, padding: 16 },
-  modalTitle: { fontSize: 17, fontWeight: '700', marginBottom: 8 },
-  opt: { paddingVertical: 12 },
-  sub: { paddingLeft: 20 },
-  optText: { fontSize: 15 },
-  optOn: { color: '#2f80ed', fontWeight: '700' },
-  close: { marginTop: 8, padding: 12, alignItems: 'center', backgroundColor: '#f1f3f5', borderRadius: 10 },
-  closeText: { fontWeight: '600' },
 });

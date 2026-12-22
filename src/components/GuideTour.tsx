@@ -6,7 +6,7 @@ type Step = { ids: string[]; title: string; body: string; hint?: string };
 
 const STEPS: Step[] = [
   { ids: ['guide-filter-toggle'], title: '1. 필터 열기', body: '여기를 눌러 보세요. 나이·지역·분류·기능 필터가 펼쳐져요.', hint: '👆 눌러서 직접 열어 보세요' },
-  { ids: ['guide-filter-toggle', 'guide-filter-body'], title: '2. 조건 고르기', body: '만 나이를 조절하고, 📍 지역 버튼으로 시/도 → 시/군/구를 골라요. 분류·기능 칩도 눌러 보세요. 위 줄을 다시 누르면 접혀요.', hint: '직접 눌러 봐도 돼요' },
+  { ids: ['guide-filter-toggle', 'guide-filter-body'], title: '2. 조건 고르기', body: '맨 위 📍 지역 버튼으로 시/도 → 시/군/구를 고르고, 만 나이를 조절해요. 분류·기능 칩도 눌러 보세요. 위 줄을 다시 누르면 접혀요.', hint: '직접 눌러 봐도 돼요' },
   { ids: ['guide-first-card'], title: '3. 센터 선택', body: '센터를 누르면 상세 화면이 열려요. 거리뷰, 공간별 이용 안내, 길찾기, 전화가 모여 있어요.' },
   { ids: ['guide-reserve'], title: '4. 예약하기', body: '"예약 가능" 센터에는 이 파란 버튼이 있어요. 누르면 그 센터의 대관·예약 안내 페이지가 열려요.', hint: '(예시로 예약 가능한 센터를 열어 둔 거예요)' },
 ];
