@@ -1,7 +1,7 @@
 import * as Location from 'expo-location';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { CenterDetail } from './src/components/CenterDetail';
 import { FeedbackModal } from './src/components/FeedbackModal';
 import { FilterBar } from './src/components/FilterBar';
@@ -193,8 +193,8 @@ export default function App() {
 
   const brand = (
     <View style={s.brand}>
-      <View style={s.logo}><Text style={s.logoText}>센</Text></View>
-      <Text style={s.title} numberOfLines={1}>청소년·청년 센터</Text>
+      <Image source={require('./assets/logo.png')} style={s.logo} accessibilityIgnoresInvertColors />
+      <Text style={s.title} numberOfLines={1}>청소년 센터</Text>
     </View>
   );
   const search = (
@@ -354,9 +354,8 @@ const s = StyleSheet.create({
   topBarWide: { flexDirection: 'row', alignItems: 'center', gap: 20, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 12 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
-  logo: { width: 28, height: 28, borderRadius: 8, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' },
-  logoText: { color: '#fff', fontSize: 15, fontWeight: '800' },
-  title: { fontSize: 17, fontWeight: '800', color: '#1b1f24', flexShrink: 1 },
+  logo: { width: 38, height: 38 },
+  title: { fontSize: 19, fontWeight: '800', color: '#1b1f24', flexShrink: 1 },
   searchBox: {
     flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: 38,
     backgroundColor: '#f1f3f5', borderRadius: 19, paddingHorizontal: 14,
