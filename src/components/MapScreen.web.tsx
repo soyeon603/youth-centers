@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { CenterCard } from './CenterCard';
 import { CLIENT_ID, loadNaver, type Naver as NaverNS } from '../lib/naverWeb';
 import { TYPE_COLORS, type Center } from '../types';
+import { ME_HTML, ME_SIZE } from '../lib/meMarker';
 
 /**
  * 웹(브라우저/Vercel)용 지도 화면 — 네이버 지도 JavaScript API v3 를 페이지에 직접 띄웁니다.
@@ -31,7 +32,7 @@ type Props = {
   selected: Center | null;
   onSelect: (c: Center | null) => void;
   onOpen: (c: Center) => void;
-  /** 내 위치 (있으면 파란 점으로 표시) */
+  /** 내 위치 (있으면 빨간 점으로 표시) */
   me?: { lat: number; lng: number } | null;
 };
 
@@ -119,7 +120,7 @@ export function MapScreen({ centers, selected, onSelect, onOpen, me }: Props) {
         map: map.current,
         zIndex: 20,
         clickable: false,
-        icon: { content: '<div style="width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)"></div>', anchor: new naver.maps.Point(11, 11) },
+        icon: { content: ME_HTML, anchor: new naver.maps.Point(ME_SIZE / 2, ME_SIZE / 2) },
       });
   }, [ready, me]);
 

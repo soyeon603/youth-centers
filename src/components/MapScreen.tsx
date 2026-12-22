@@ -7,6 +7,7 @@ type WebViewHandle = { injectJavaScript: (script: string) => void };
 const WebView = RNWebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebViewHandle> }>;
 import { CenterCard } from './CenterCard';
 import { TYPE_COLORS, type Center } from '../types';
+import { ME_HTML, ME_SIZE } from '../lib/meMarker';
 
 /**
  * 지도 화면 — 네이버 지도 JavaScript API v3 를 웹뷰로 띄웁니다.
@@ -61,7 +62,7 @@ window.setMe=function(p){
   if(!p){if(meMarker){meMarker.setMap(null);meMarker=null;}return;}
   var pos=new naver.maps.LatLng(p.lat,p.lng);
   if(meMarker){meMarker.setPosition(pos);return;}
-  meMarker=new naver.maps.Marker({position:pos,map:map,zIndex:20,clickable:false,icon:{content:'<div style="width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)"></div>',anchor:new naver.maps.Point(11,11)}});
+  meMarker=new naver.maps.Marker({position:pos,map:map,zIndex:20,clickable:false,icon:{content:${JSON.stringify(ME_HTML)},anchor:new naver.maps.Point(${ME_SIZE / 2},${ME_SIZE / 2})}});
 };
 naver.maps.Event.addListener(map,'click',function(){post({t:'select',id:null})});
 post({t:'ready'});
@@ -72,7 +73,7 @@ type Props = {
   selected: Center | null;
   onSelect: (c: Center | null) => void;
   onOpen: (c: Center) => void;
-  /** 내 위치 (있으면 파란 점으로 표시) */
+  /** 내 위치 (있으면 빨간 점으로 표시) */
   me?: { lat: number; lng: number } | null;
 };
 
