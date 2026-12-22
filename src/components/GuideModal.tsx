@@ -52,7 +52,7 @@ const makeSteps = (): Step[] => [
           </View>
           <Text style={d.cardName}>천안시청소년수련관</Text>
           <Text style={d.cardAddr}>충청남도 천안시 동남구 중앙로 111</Text>
-          <Text style={d.cardMeta}>만 9~24세 · 와이파이, 충전, 카페, 무료공간</Text>
+          <Text style={d.cardMeta}>와이파이, 충전, 카페, 무료공간</Text>
         </View>
         <Text style={d.tip}>👆 카드를 누르면 상세 화면으로 가요</Text>
       </View>

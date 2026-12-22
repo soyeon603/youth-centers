@@ -34,17 +34,15 @@ function ChipRow({ wrap, children }: { wrap?: boolean; children: React.ReactNode
 type LocState = 'idle' | 'locating' | 'denied' | 'ok';
 
 export function FilterBar({
-  centers, count, locState, onLocate, openOnly, onToggleOpen, wrap, open: openProp, onOpenChange,
-}: { wrap?: boolean; open?: boolean; onOpenChange?: (v: boolean) => void; centers: Center[]; count: number; locState: LocState; onLocate: () => void; openOnly: boolean; onToggleOpen: () => void }) {
+  centers, count, locState, onPickQuick, regionOpen, setRegionOpen, openOnly, onToggleOpen, wrap, open: openProp, onOpenChange,
+}: { wrap?: boolean; open?: boolean; onOpenChange?: (v: boolean) => void; centers: Center[]; count: number; locState: LocState; onPickQuick: (q: QuickFilter) => void; regionOpen: boolean; setRegionOpen: (v: boolean) => void; openOnly: boolean; onToggleOpen: () => void }) {
   const filters = useFilters();
-  const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, applyQuick, reset } = filters;
+  const { age, features, types, sido, sigungu, nearKm, setAge, toggleFeature, toggleType, clearTypes, setRegion, setNear, reset } = filters;
   const pickQuick = (q: QuickFilter) => {
     if (isQuickActive(q, filters)) return reset(); // 같은 칩을 다시 누르면 해제
-    applyQuick(q);
-    if (q.needsLocation && locState !== 'ok') onLocate();
+    onPickQuick(q);
   };
   const typeOptions = listTypes(centers);
-  const [regionOpen, setRegionOpen] = useState(false);
   // 상세 필터는 기본으로 접어 두고, 요약 줄을 눌러 펼침
   // 바깥(사용 안내 투어)에서 열고 닫을 수 있게, open/onOpenChange를 주면 그쪽 상태를 따라요
   const [openState, setOpenState] = useState(false);
@@ -123,19 +121,14 @@ export function FilterBar({
       {nearKm !== null && (
         <View style={s.nearRow}>
           <Text style={s.nearLabel}>
-            {locState === 'ok' ? '내 위치에서' : locState === 'locating' ? '위치 확인 중…' : '위치 권한이 필요해요'}
+            {locState === 'ok' ? '내 위치에서' : '위치 확인 중…'}
           </Text>
-          {locState === 'ok' ? (
+          {locState === 'ok' &&
             NEAR_OPTIONS.map((km) => (
               <Pressable key={km} onPress={() => setNear(km)} style={[s.km, nearKm === km && s.kmOn]}>
                 <Text style={[s.kmText, nearKm === km && s.kmTextOn]}>{km}km</Text>
               </Pressable>
-            ))
-          ) : locState !== 'locating' ? (
-            <Pressable onPress={onLocate} style={s.km}>
-              <Text style={s.kmText}>위치 허용하기</Text>
-            </Pressable>
-          ) : null}
+            ))}
           <Pressable onPress={() => setNear(null)} style={s.nearOff}>
             <Text style={s.nearOffText}>거리 해제</Text>
           </Pressable>

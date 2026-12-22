@@ -11,6 +11,7 @@
  * 데이터셋 엔드포인트와 필드명은 data/sources.json 에서 설정합니다.
  * data.go.kr에서 활용신청한 API의 "요청 URL"과 응답 필드명을 확인해 채우세요.
  */
+import { cleanAddress } from '../src/lib/cleanAddress';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { parseHours } from '../src/lib/openNow';
@@ -292,7 +293,7 @@ async function main() {
       const sigungu = (pick(row, src.fields.sigungu) ?? split.sigungu).split(' ')[0];
       const type = inferType(name, src.type);
       const base: Center = {
-        id, name, type, address, sido, sigungu, lat, lng,
+        id, name, type, address: cleanAddress(address), sido, sigungu, lat, lng,
         phone: pick(row, src.fields.phone), homepage: pick(row, src.fields.homepage), hours: pick(row, src.fields.hours),
         ageMin: hasAge ? pMin : dMin, ageMax: hasAge ? pMax : dMax, ageIsDefault: !hasAge,
         features: inferFeatures(pick(row, src.fields.facilities), name, type), source: 'public',

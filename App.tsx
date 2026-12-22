@@ -13,13 +13,15 @@ import { useCenters } from './src/data/useCenters';
 import { distanceKm, filterCenters } from './src/lib/filterCenters';
 import { openStatus } from './src/lib/openNow';
 import { sharedCenterIdFromUrl } from './src/lib/shareCenter';
+import type { QuickFilter } from './src/lib/quickFilters';
+import { searchRank, sortCenters } from './src/lib/searchCenters';
 import { useFavorites } from './src/store/favorites';
 import { useFilters } from './src/store/filters';
 import { useGuide } from './src/store/guide';
 import type { Center } from './src/types';
 
 export default function App() {
-  const { age, features, types, sido, sigungu, nearKm } = useFilters();
+  const { age, features, types, sido, sigungu, nearKm, setNear, applyQuick } = useFilters();
   const { centers: allCenters, isSample: usingSampleData } = useCenters();
   const [tab, setTab] = useState<'map' | 'list'>('map');
   const [selected, setSelected] = useState<Center | null>(null);
@@ -62,23 +64,61 @@ export default function App() {
 
   const [locState, setLocState] = useState<'idle' | 'locating' | 'denied' | 'ok'>('idle');
 
-  // 내 위치 요청 (앱 시작 시 1회, '내 주변' 빠른 찾기를 누를 때 다시)
-  const locate = useCallback(async () => {
+  // 내 위치 요청 (앱 시작 시 1회, '내 주변' 빠른 찾기를 누를 때 다시). 위치를 받으면 true
+  const locate = useCallback(async (): Promise<boolean> => {
     try {
       setLocState('locating');
       const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') return setLocState('denied');
-      const p = await Location.getCurrentPositionAsync({});
+      if (status !== 'granted') {
+        setLocState('denied');
+        return false;
+      }
+      // 허용했는데도 기기가 위치를 못 주면 계속 기다리지 않음
+      const p = await Promise.race([
+        Location.getCurrentPositionAsync({}),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 15_000)),
+      ]);
       setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
       setLocState('ok');
+      return true;
     } catch {
       setLocState('denied');
+      return false;
     }
   }, []);
 
   useEffect(() => {
     locate();
   }, [locate]);
+
+  // '내 주변'을 눌렀는데 위치를 못 받으면 필터를 걸지 않고 안내만 보여줌
+  const [nearNotice, setNearNotice] = useState<'none' | 'waiting' | 'blocked'>('none');
+  const [regionOpen, setRegionOpen] = useState(false);
+  const pickReq = useRef(0); // 위치를 기다리는 동안 다른 칩을 누르면 이전 요청은 무시
+  const pickQuick = async (q: QuickFilter) => {
+    const req = ++pickReq.current;
+    if (q.needsLocation && !me) {
+      setNearNotice('waiting');
+      const ok = await locate();
+      if (req !== pickReq.current) return;
+      if (!ok) return setNearNotice('blocked');
+    }
+    setNearNotice('none');
+    applyQuick(q);
+  };
+  // 지난번에 저장된 '내 주변' 조건이 있는데 이번엔 위치를 못 받은 경우도 같은 안내
+  useEffect(() => {
+    if (locState === 'denied' && nearKm !== null) {
+      setNear(null);
+      setNearNotice('blocked');
+    }
+  }, [locState, nearKm, setNear]);
+  // 지역을 고르면 안내를 닫음
+  useEffect(() => {
+    if (!sido) return;
+    pickReq.current++;
+    setNearNotice('none');
+  }, [sido, sigungu]);
 
   const matched = useMemo(
     () => filterCenters(allCenters, { age, features, types, sido, sigungu, nearKm }, me),
@@ -89,9 +129,8 @@ export default function App() {
     let list = favOnly ? matched.filter((c) => favIds.includes(c.id)) : matched;
     // 운영시간을 해석할 수 있고 지금 운영 중인 센터만 (알 수 없는 곳은 제외)
     if (openOnly) list = list.filter((c) => openStatus(c.hours, new Date(nowMs)) === 'open');
-    // 이름·주소 검색 (공백 무시)
-    const q = query.replace(/\s+/g, '').toLowerCase();
-    if (q) list = list.filter((c) => (c.name + c.address).replace(/\s+/g, '').toLowerCase().includes(q));
+    // 지역·이름·주소 검색 (공백 무시)
+    if (query.trim()) list = list.filter((c) => searchRank(c, query) !== null);
     return list;
   }, [matched, favOnly, favIds, openOnly, nowMs, query]);
 
@@ -117,10 +156,8 @@ export default function App() {
     return d;
   }, [filtered, me]);
 
-  const sorted = useMemo(
-    () => (me ? [...filtered].sort((a, b) => distances[a.id] - distances[b.id]) : filtered),
-    [filtered, distances, me],
-  );
+  // 검색어와 지역 이름이 맞는 곳 먼저, 같은 순위에서는 가까운 순
+  const sorted = useMemo(() => sortCenters(filtered, query, distances), [filtered, query, distances]);
 
   useEffect(() => {
     if (selected && !filtered.some((c) => c.id === selected.id)) setSelected(null);
@@ -203,6 +240,27 @@ export default function App() {
   );
   const hints = (
     <>
+      {nearNotice === 'waiting' && <Text style={s.hint}>내 위치를 확인하는 중이에요. 브라우저가 물어보면 위치를 허용해 주세요.</Text>}
+      {nearNotice === 'blocked' && (
+        <View style={s.locNotice} accessibilityRole="alert">
+          <Text style={s.locText}>위치 권한이 필요해요.{'\n'}브라우저 설정에서 허용하거나 지역으로 골라 주세요</Text>
+          <View style={s.locRow}>
+            <Pressable
+              onPress={() => {
+                setFilterOpen(true);
+                setRegionOpen(true);
+              }}
+              style={s.locBtn}
+              accessibilityRole="button"
+            >
+              <Text style={s.locBtnText}>지역으로 고르기</Text>
+            </Pressable>
+            <Pressable onPress={() => setNearNotice('none')} hitSlop={8} accessibilityRole="button">
+              <Text style={s.locClose}>닫기</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
       {age !== null && maxAgeInData > 0 && age > maxAgeInData && matched.length === 0 && (
         <Text style={s.hint}>
           만 {age}세가 이용할 수 있는 센터가 없어요. 이 앱의 센터는 청소년시설·꿈드림센터 중심이라 이용 연령이 만 {maxAgeInData}세까지예요.
@@ -226,7 +284,9 @@ export default function App() {
       centers={allCenters}
       count={filtered.length}
       locState={locState}
-      onLocate={locate}
+      onPickQuick={pickQuick}
+      regionOpen={regionOpen}
+      setRegionOpen={setRegionOpen}
       openOnly={openOnly}
       onToggleOpen={() => setOpenOnly((v) => !v)}
     />
@@ -320,6 +380,12 @@ const s = StyleSheet.create({
     width: 400, backgroundColor: '#fff', borderRightWidth: 1, borderRightColor: '#e6e9ed', zIndex: 4,
     ...(Platform.OS === 'web' ? ({ boxShadow: '2px 0 8px rgba(0,0,0,0.05)' } as object) : null),
   },
+  locNotice: { backgroundColor: '#fff8e6', borderTopWidth: 1, borderBottomWidth: 1, borderColor: '#f3e2b3', paddingHorizontal: 14, paddingVertical: 10, gap: 8 },
+  locText: { fontSize: 13, lineHeight: 19, color: '#6b5200' },
+  locRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  locBtn: { backgroundColor: BLUE, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 7 },
+  locBtnText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  locClose: { fontSize: 13, color: '#6b5200' },
   hint: { backgroundColor: '#eef5ff', color: '#2a5db0', fontSize: 12, paddingHorizontal: 14, paddingVertical: 8, lineHeight: 17 },
   banner: { backgroundColor: '#fff8e1', color: '#8a6d00', fontSize: 11, textAlign: 'center', paddingVertical: 3 },
 });

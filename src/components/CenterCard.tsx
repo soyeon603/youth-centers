@@ -31,7 +31,8 @@ export function CenterCard({ center, distance, onPress, withImage }: { center: C
       </Text>
       <Text style={s.addr} numberOfLines={1}>{center.address}</Text>
       <Text style={s.meta}>
-        만 {center.ageMin}~{center.ageMax}세{center.ageIsDefault ? ' (확인 필요)' : ''} ·{' '}
+        {/* 유형별 기본 연령은 모두 같은 값이라 카드에는 빼고 상세 화면에서만 보여줘요 */}
+        {center.ageIsDefault ? '' : `만 ${center.ageMin}~${center.ageMax}세 · `}
         {center.features.length ? center.features.map((f) => FEATURE_LABELS[f]).join(', ') : '기능 정보 없음'}
       </Text>
     </Pressable>
