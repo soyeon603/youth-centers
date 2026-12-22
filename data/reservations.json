@@ -14,5 +14,23 @@
   "성정청소년문화의집": {
     "url": "https://cayf.or.kr/staryouth/bbs/content.php?co_id=useinfo",
     "source": "천안시청소년재단"
+  },
+  "서해구청소년센터": {
+    "url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0011428",
+    "source": "공유누리",
+    "image": "https://www.eshare.go.kr/UserPortal/Upv/18106/fileDetail.do?file_sn=1"
+  },
+  "아산시청소년교육문화센터": {
+    "url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0015005",
+    "source": "공유누리"
+  },
+  "유성구청소년수련관": {
+    "url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0007703",
+    "source": "공유누리"
+  },
+  "영천시청소년문화의집": {
+    "url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=DE23K1900613",
+    "source": "공유누리",
+    "image": "https://www.eshare.go.kr/UserPortal/Upv/107655/fileDetail.do?file_sn=1"
   }
 }

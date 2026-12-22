@@ -5473,7 +5473,11 @@
     "floor": "야외",
     "target": "관내 청소년(만 9~24세)"
    }
-  ]
+  ],
+  "reservationUrl": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=DE23K1900613",
+  "reservationSource": "공유누리",
+  "imageUrl": "https://www.eshare.go.kr/UserPortal/Upv/107655/fileDetail.do?file_sn=1",
+  "imageSource": "공유누리"
  },
  {
   "id": "c-5b5a9e877b28",
@@ -7430,7 +7434,9 @@
     "fee": "유료",
     "hours": "대관 화~금 10:00~21:00"
    }
-  ]
+  ],
+  "reservationUrl": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0015005",
+  "reservationSource": "공유누리"
  },
  {
   "id": "c-fda7ae50be5b",
@@ -8582,7 +8588,9 @@
     "fee": "무료",
     "hours": "화~토 9:00~21:00, 일 9:00~18:00 (1회 1시간)"
    }
-  ]
+  ],
+  "reservationUrl": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0007703",
+  "reservationSource": "공유누리"
  },
  {
   "id": "c-673ad22f3a1f",
@@ -10219,7 +10227,11 @@
    "wifi",
    "charging"
   ],
-  "source": "public"
+  "source": "public",
+  "reservationUrl": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=BA10A0011428",
+  "reservationSource": "공유누리",
+  "imageUrl": "https://www.eshare.go.kr/UserPortal/Upv/18106/fileDetail.do?file_sn=1",
+  "imageSource": "공유누리"
  },
  {
   "id": "c-42339acead1e",

@@ -79,6 +79,7 @@ function CenterImageInner({ center, height = 180, interactive = true }: Props) {
   }
   return (
     <View style={[s.box, { height }]}>
+      <Text style={s.loading}>사진 불러오는 중…</Text>
       <Image
         source={{ uri: center.imageUrl }}
         style={StyleSheet.absoluteFill}
@@ -97,6 +98,7 @@ function CenterImageInner({ center, height = 180, interactive = true }: Props) {
 
 const s = StyleSheet.create({
   box: { width: '100%', borderRadius: 14, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: '#eee' },
+  loading: { fontSize: 12, color: '#6b727b' },
   icon: { textAlign: 'center' },
   deco: { position: 'absolute', fontSize: 22, opacity: 0.55 },
   caption: { color: '#fff', fontWeight: '800', fontSize: 15, marginTop: 4, paddingHorizontal: 16 },

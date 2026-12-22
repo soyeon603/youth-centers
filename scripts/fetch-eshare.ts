@@ -5,21 +5,21 @@
  *       발급된 키를 .env 의 ESHARE_API_KEY 에 넣기
  * 실행: npm run data:eshare  → 이어서 npm run data:build
  *
- * 매칭 규칙 (둘 중 하나라도 맞으면 연결, 아니면 버림):
- *  - 자원명(rsrcNm)·주소에 센터 이름이 들어 있음
- *  - 자원 좌표가 센터 좌표에서 150m 이내
+ * 매칭 규칙 (모두 맞아야 연결, 아니면 버림):
+ *  - 시/군/구와 도로명 주소(도로명+건물번호)가 같음
+ *  - 자원명·상세주소에 "청소년"이 들어 있음 (같은 건물의 도서관·평생학습관 등 제외)
+ *  - 꿈드림센터는 제외 (같은 건물 수련관의 대관이라 센터 자체의 예약이 아님)
  * 예약 URL은 응답의 instUrlAddr(해당기관 예약 URL)만 사용합니다.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { distanceKm } from '../src/lib/filterCenters';
 import type { Center } from '../src/types';
 
 const KEY = process.env.ESHARE_API_KEY;
-// 자원 분류 코드: 040000 = 교육·강좌, 020000 = 물품 (공유누리 OPEN API 상세 페이지 기준)
-// 모임시설(강의실·회의실) 등 다른 분류 코드는 승인 후 기술문서에서 확인해 추가하세요.
-const CATEGORIES = (process.env.ESHARE_CATEGORIES ?? '040000').split(',').map((s: string) => s.trim()).filter(Boolean);
+// 자원 분류 코드: 010200 = 강의실·회의실 등 시설 (2026-12-22 현재 승인된 분류). 다른 분류는 승인받은 뒤 추가하세요.
+const CATEGORIES = (process.env.ESHARE_CATEGORIES ?? '010200').split(',').map((s: string) => s.trim()).filter(Boolean);
 const OUT = 'data/reservations.json';
-const NEAR_KM = 0.15;
+/** 사진이 센터 건물 외관인 것을 눈으로 확인한 자원. 나머지는 강의실 내부 사진 등이라 쓰지 않고 거리뷰를 보여 줌 */
+const BUILDING_PHOTO = new Set(['BA10A0011428', 'DE23K1900613']);
 
 type Rsrc = { rsrcNo?: string; rsrcNm?: string; addr?: string; daddr?: string; lat?: string | number; lot?: string | number; instUrlAddr?: string; imgFileUrlAddr?: string };
 
@@ -54,6 +54,9 @@ async function fetchAll(category: string): Promise<Rsrc[]> {
 
 const norm = (s = '') => s.replace(/\s|\(.*?\)/g, '');
 
+/** "충남 아산시 시민로 500 (권곡동)" → "시민로500" */
+const roadKey = (addr = '') => addr.match(/(?:^|\s)([가-힣0-9·]+(?:로|길)(?:\s*\d+번?[가-힣]?길)?\s*\d+(?:-\d+)?)(?=\s|\(|,|$)/)?.[1].replace(/\s/g, '') ?? null;
+
 async function main() {
   if (!KEY) {
     console.log('ESHARE_API_KEY 가 없습니다. eshare.go.kr 에서 OPEN API 인증키를 발급받아 .env 에 넣어 주세요.');
@@ -71,17 +74,15 @@ async function main() {
     for (const r of rsrcs) {
       const url = r.instUrlAddr?.trim();
       if (!url || !/^https?:\/\//.test(url)) continue;
-      const text = norm(`${r.rsrcNm} ${r.addr} ${r.daddr}`);
-      const lat = Number(r.lat), lng = Number(r.lot);
-      const hit = centers.find(
-        (c) =>
-          text.includes(norm(c.name)) ||
-          (Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && distanceKm(c.lat, c.lng, lat, lng) <= NEAR_KM),
-      );
+      if (!`${r.rsrcNm} ${r.daddr}`.includes('청소년')) continue;
+      const road = roadKey(r.addr);
+      if (!road) continue;
+      const hit = centers.find((c) => c.type !== 'dream_center' && roadKey(c.address) === road && (r.addr ?? '').includes(c.sigungu));
       if (!hit) continue;
       const k = norm(hit.name);
-      const image = r.imgFileUrlAddr?.trim();
-      if (!result[k]) result[k] = { url, source: '공유누리', ...(image && /^https?:\/\//.test(image) ? { image } : {}) };
+      const building = BUILDING_PHOTO.has(r.rsrcNo ?? '');
+      const image = building ? r.imgFileUrlAddr?.trim() : undefined;
+      if (!result[k] || (building && result[k].source === '공유누리')) result[k] = { url, source: '공유누리', ...(image && /^https?:\/\//.test(image) ? { image } : {}) };
     }
   }
   writeFileSync(OUT, JSON.stringify(result, null, 2));
